@@ -31,6 +31,7 @@ body {
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 a {
@@ -50,21 +51,33 @@ section {
     padding: 80px 0;
     border-bottom: 1px solid #2B3858;
 }
+
+
 /* The hero keeps the body gradient visible around a centered panel. */
 .site-header {
     position: relative;
     display: flex;
     flex-direction: column;
+    margin-top: 76px;
+    padding-top: 76px;
     padding-bottom: 70px;
     background: #0B1530;
 }
 
+
 /* The navigation sits above the video and highlights the current page. */
 .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
+    width: 100%;
+    min-height: 76px;
+    padding: 10px 7%;
+    background: rgba(11, 21, 48, 0.96);
     border-bottom: 1px solid rgba(238, 241, 248, 0.18);
 }
 
@@ -72,40 +85,43 @@ section {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    height: 30px;
-    margin-left: 20px;
-    margin-right: 400px;
-    vertical-align: middle; /*lines logo up with the nav links*/
     color: #EEF1F8;
     font-size: 1.3rem;
     font-weight: 700;
     text-decoration: none;
 }
 .site-logo {
-    height: 32px;
+    display: block;
+    height: 60px;
     width: auto;
 }
 .site-mark span {
     color: #F5D76E;
+    line-height: 1.25;
 }
 
 .site-nav ul {
-    margin-left:auto
-    
+    margin: 0;
 }
 .nav-links {
     display: flex;
-    gap: 1.5rem;
+    align-items: center;
+    gap: 1.75rem;
     list-style: none;  
     margin: 0;
     padding: 0;
 }
 .site-nav .nav-link {
-    padding: 10px 0;
+    display: block;
+    padding: 12px 2px;
     color: #A9B4CC;
-    font-size: 0.9rem;
+    font-size: 1.25rem;
     text-decoration: none;
     transition: color 180ms ease;
+}
+
+.site-nav .nav-link:hover {
+    text-decoration: none;
 }
 
 .site-nav .nav-link:hover,
@@ -113,37 +129,32 @@ section {
     color: #F5D76E;
 }
 
-.site-nav a.active {
-    border-bottom: 2px solid #F5D76E;
-}
-
 /* The panel matches the page gradient and has a subtle left edge. */
 .hero-panel {
     position: relative;
-    width: 80%;
-    max-width: 1200px;
-    min-height: 520px;
-    margin: 38px auto 0;
-    padding: 48px;
-    border-left: 2px solid rgba(245, 215, 110, 0.55);
-    background: linear-gradient(-180deg, #0d1837 0%, #0B1530 52%, #0F3D4A 100%);
-    overflow: hidden;
+    margin: 38px 7% 0;
+    padding: 40px;
+    border: 1px solid rgba(238, 241, 248, 0.18);
     border-radius: 12px;
+    background: linear-gradient(135deg, #0B1530 0%, #0F3D4A 100%);
+    overflow: hidden;
 }
 
 /* Keep the moving video slightly inside the gradient panel. */
 .background-video,
 .hero-shade {
     position: absolute;
-    inset: 12px;
-    width: calc(100% - 44px);
-    height: calc(100% - 44px);
+    top: 20px;
+    left: 20px;
+    width: calc(100% - 40px);
+    height: calc(100% - 40px);
     border-radius: 12px;
 }
 
 .background-video {
     z-index: 0;
     object-fit: cover;
+    object-position: bottom;    /* shows the bottom of the video (the mountains) */
     opacity: 0.62;
 }
 
@@ -157,15 +168,16 @@ section {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: minmax(240px, 0.85fr) 1.15fr;
+    grid-template-columns: 340px, 1fr; /* photo column, then text column */
     align-items: center;
-    gap: 64px;
-    min-height: 420px;
+    gap: 48px;
+    min-height: 380px; /*height of the hero panel, so the video is visible behind it*/
 }
 
 .hero-copy {
     grid-column: 2;
     grid-row: 1;
+    padding-right: 32px;
 }
 
 .eyebrow {
@@ -177,10 +189,10 @@ section {
 }
 
 .hero-copy h1 {
-    margin: 0;
-    font-size: 5.2rem;
+    margin: 0 0 12px;
+    font-size: 3.6rem;
     font-weight: 500;
-    line-height: 0.98;
+    line-height: 1;
 }
 
 .hero-intro,
@@ -217,31 +229,19 @@ section {
     position: relative;
     grid-column: 1;
     grid-row: 1;
-    width: min(100%, 360px);
-    aspect-ratio: 4 / 5;
+    align-self: stretch; /*photo column fills the height of the hero panel*/
 }
 
 .portrait-video {
-    position: absolute;
-    z-index: 1;
-    top: 0%;
-    left: 0%;
-    width: 100%;
-    height: 100%;
-    border-radius: 12px;
-    object-fit: fill;
-    opacity: 0.95;
+    display: none; /*hide the video behind portrait*/
 }
 
 .portrait {
     position: absolute;
-    z-index: 2;
-    top: 0;
-    left: 0;
-    width: 92%;
-    height: 92%;
-    border: 1px solid rgba(238, 241, 248, 0.35);
-    border-radius: 12px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;         /* rounded on the left only */
     object-fit: cover;
 }
 
@@ -257,12 +257,26 @@ section {
     padding-left: 14px;
     border-left: 1px solid rgba(245, 215, 110, 0.65);
 }
+.hero-button {
+    align-self: flex-end;          /* pushes it to the right */
+    margin: 24px 7% 0;             /* 7% lines it up with the box edge */
+    padding: 12px 20px;
+    background: #F5D76E;
+    color: #0B1530;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
+}
 
+.hero-button:hover {
+    background: #EEF1F8;
+}
 /* Place the small scroll prompt along the bottom edge of the hero. */
 .scroll-cue {
     position: absolute;
     bottom: 26px;
-    left: 10%;
+    right: 7%;
     color: #A9B4CC;
     font-size: 0.78rem;
     text-decoration: none;
@@ -436,36 +450,57 @@ section {
     text-decoration: none;
 }
 
-/* Stack content and reduce spacing for phones and narrow windows. */
+/* Mobile and narrow windows. */
 @media (max-width: 700px) {
     .site-header {
+        padding-top: 72px;
         padding-bottom: 65px;
     }
 
     .site-nav {
-        width: 92%;
         min-height: 72px;
+        padding: 8px 4%;
+        gap: 14px;
+    }
+
+    .site-mark {
+        gap: 6px;
+        font-size: 0.95rem;
+    }
+
+    .site-logo {
+        height: 38px;
     }
 
     .site-nav ul {
-        gap: 15px;
+        gap: 12px;
     }
 
     .site-nav .nav-link {
-        font-size: 0.78rem;
+        padding: 10px 0;
+        font-size: 0.72rem;
     }
 
+    /* Hero box: smaller frame on phones */
+    .hero-panel {
+        margin: 24px 4% 0;
+        padding: 20px;
+    }
+
+    .background-video,
+    .hero-shade {
+        inset: 20px;
+        top: 20px;
+        left: 20px;
+        width: calc(100% - 40px);
+        height: calc(100% - 40px);
+    }
+
+    /* Photo on top, text underneath */
     .hero-content {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 24px;
         min-height: 0;
-    }
-
-    .hero-panel {
-        width: 92%;
-        min-height: 0;
-        margin-top: 24px;
-        padding: 28px 22px 34px;
     }
 
     .hero-visual,
@@ -475,22 +510,34 @@ section {
     }
 
     .hero-visual {
-        width: min(100%, 280px);
-        margin-bottom: 8px;
+        height: 300px;
+    }
+
+    .portrait {
+        border-radius: 8px 8px 0 0;
+    }
+
+    .hero-copy {
+        padding: 0 16px 24px;
     }
 
     .hero-copy h1 {
-        font-size: 4rem;
+        font-size: 2.6rem;
     }
 
     .hero-intro {
         max-width: 320px;
     }
 
+    .hero-button {
+        margin: 20px 4% 0;
+    }
+
     .scroll-cue {
         left: 4%;
     }
 
+    /* Rest of the page */
     .content-section {
         width: 88%;
         padding: 82px 0;
@@ -510,8 +557,10 @@ section {
     }
 
     .showcase-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        align-items: center;
+        gap: 48px;
     }
 
     .showcase-copy h2 {
