@@ -1,3 +1,18 @@
+/* =========================================================
+   Adria Posman – Portfolio stylesheet
+
+   NIGHT SKY COLOUR GUIDE (from my artwork)
+   #0B1530  Galaxy blue    – page background, button text
+   #0F3D4A  Deep teal      – bottom of the background gradient
+   #F5D76E  Starlight yellow – buttons, links, hover
+   #EEF1F8  Moonlight      – main text
+   #A9B4CC  Mist           – smaller grey-blue text
+   #2B3858  Soft line      – borders and dividers
+   #111C3A  Box blue       – background of the boxes
+   ========================================================= */
+
+
+/* ---------- Whole page ---------- */
 /* The page background moves from galaxy blue to deep teal. */
 body {
     margin: 0;
@@ -21,43 +36,37 @@ html {
 a {
     color: inherit;
 }
-
-/* The top banner uses the local video as a full-size background. */
+h1, h2, h3 {
+    margin: 0 0 15px;
+    line-height: 1.15;
+    font-weight: 600;
+}
+p {
+    margin: 0 0 16px;
+    text-align: justify;
+    hyphens: none;
+}
+section {
+    padding: 80px 0;
+    border-bottom: 1px solid #2B3858;
+}
+/* The hero keeps the body gradient visible around a centered panel. */
 .site-header {
     position: relative;
     display: flex;
-    min-height: 680px;
     flex-direction: column;
-    overflow: hidden;
-    padding: 0 8%;
-    background-color: #0B1530;
-}
-
-.background-video,
-.hero-shade {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-
-.background-video {
-    object-fit: cover;
-    opacity: 0.48;
-}
-
-.hero-shade {
-    background: linear-gradient(90deg, rgba(11, 21, 48, 0.96) 0%, rgba(11, 21, 48, 0.78) 50%, rgba(11, 21, 48, 0.48) 100%);
+    padding-bottom: 70px;
+    background: #0B1530;
 }
 
 /* The navigation sits above the video and highlights the current page. */
 .site-nav {
-    position: relative;
-    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 80%;
     min-height: 88px;
+    margin: 0 auto;
     border-bottom: 1px solid rgba(238, 241, 248, 0.18);
 }
 
@@ -97,21 +106,55 @@ a {
     border-bottom: 2px solid #F5D76E;
 }
 
-/* Arrange the introduction and portrait side by side on larger screens. */
+/* The panel matches the page gradient and has a subtle left edge. */
+.hero-panel {
+    position: relative;
+    width: 80%;
+    max-width: 1200px;
+    min-height: 520px;
+    margin: 38px auto 0;
+    padding: 48px;
+    border-left: 2px solid rgba(245, 215, 110, 0.55);
+    background: linear-gradient(-180deg, #0d1837 0%, #0B1530 52%, #0F3D4A 100%);
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* Keep the moving video slightly inside the gradient panel. */
+.background-video,
+.hero-shade {
+    position: absolute;
+    inset: 12px;
+    width: calc(100% - 44px);
+    height: calc(100% - 44px);
+    border-radius: 12px;
+}
+
+.background-video {
+    z-index: 0;
+    object-fit: cover;
+    opacity: 0.62;
+}
+
+.hero-shade {
+    z-index: 1;
+    background: rgba(11, 21, 48, 0.3);
+}
+
+/* Arrange the portrait on the left and introduction on the right. */
 .hero-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: grid;
-    flex: 1;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(240px, 0.85fr) 1.15fr;
     align-items: center;
-    gap: 36px;
-    padding: 48px 0 68px;
+    gap: 64px;
+    min-height: 420px;
 }
 
 .hero-copy {
-    position: relative;
-    z-index: 2;
+    grid-column: 2;
+    grid-row: 1;
 }
 
 .eyebrow {
@@ -158,72 +201,57 @@ a {
     color: #EEF1F8;
 }
 
-/*
-   Absolute positioning layers the role labels behind the round portrait.
-   A simpler static version could place the labels below the portrait in normal page flow.
-   The keyframe animation slides the labels into view; remove the animation property
-   and keep the final transform to show them without motion.
-*/
+/* Layer the smaller video behind the rectangular portrait. */
 .hero-visual {
     position: relative;
-    display: flex;
-    min-height: 390px;
-    align-items: center;
-    justify-content: center;
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, 360px);
+    aspect-ratio: 4 / 5;
+}
+
+.portrait-video {
+    position: absolute;
+    z-index: 1;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    object-fit: fill;
+    opacity: 0.95;
 }
 
 .portrait {
-    position: relative;
+    position: absolute;
     z-index: 2;
-    width: 300px;
-    height: 300px;
-    border: 5px solid rgba(245, 215, 110, 0.85);
-    border-radius: 50%;
+    top: 0;
+    left: 0;
+    width: 92%;
+    height: 92%;
+    border: 1px solid rgba(238, 241, 248, 0.35);
+    border-radius: 12px;
     object-fit: cover;
-    transform: translateX(-50px);
 }
 
 .hero-roles {
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    left: 42%;
     display: flex;
-    width: 85%;
-    max-width: 390px;
     flex-direction: column;
-    gap: 18px;
-    color: #EEF1F8;
-    font-size: 0.95rem;
-    transform: translate(0, -50%);
-    animation: roles-enter 900ms ease-out both;
+    gap: 9px;
+    margin: 24px 0;
+    color: #A9B4CC;
 }
 
 .hero-roles span {
-    padding: 10px 12px 10px 50%;
-    border: 1px solid rgba(245, 215, 110, 0.42);
-    border-radius: 2px;
-    background: rgba(11, 21, 48, 0.78);
-    white-space: nowrap;
-}
-
-@keyframes roles-enter {
-    from {
-        opacity: 0;
-        transform: translate(-22px, -50%);
-    }
-    to {
-        opacity: 1;
-        transform: translate(0, -50%);
-    }
+    padding-left: 14px;
+    border-left: 1px solid rgba(245, 215, 110, 0.65);
 }
 
 /* Place the small scroll prompt along the bottom edge of the hero. */
 .scroll-cue {
     position: absolute;
-    z-index: 2;
     bottom: 26px;
-    left: 8%;
+    left: 10%;
     color: #A9B4CC;
     font-size: 0.78rem;
     text-decoration: none;
@@ -255,11 +283,78 @@ a {
 }
 
 .about-section .eyebrow {
-    grid-column: 1 / -1;
+    grid-column: 1 / -1; /*grid column span across all columns*/
+}
+
+/* Show the Durango project preview beside its title and details. */
+.showcase-section {
+    width: 80%;
+    max-width: 1200px;
+}
+
+.showcase-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.showcase-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid rgba(238, 241, 248, 0.24);
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.showcase-copy {
+    text-align: justify;
+}
+
+.showcase-copy .eyebrow {
+    margin-bottom: 12px;
+}
+
+.showcase-copy h2 {
+    margin-bottom: 18px;
+    color: #EEF1F8;
+    font-size: 2.7rem;
+}
+
+.showcase-subtitle {
+    margin-bottom: 20px;
+    color: #F5D76E;
+    font-size: 1.2rem;
+}
+
+.showcase-detail {
+    margin-bottom: 10px;
+    color: #A9B4CC;
+}
+
+.showcase-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 12px 18px;
+    border: 1px solid #F5D76E;
+    border-radius: 4px;
+    background: #F5D76E;
+    color: #0B1530;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.showcase-button:hover {
+    background: transparent;
+    color: #F5D76E;
 }
 
 .section-copy {
-    max-width: 470px;
+    max-width: 100%;
     margin: 8px 0 0;
 }
 
@@ -333,11 +428,11 @@ a {
 /* Stack content and reduce spacing for phones and narrow windows. */
 @media (max-width: 700px) {
     .site-header {
-        min-height: 760px;
-        padding: 0 6%;
+        padding-bottom: 65px;
     }
 
     .site-nav {
+        width: 92%;
         min-height: 72px;
     }
 
@@ -351,8 +446,26 @@ a {
 
     .hero-content {
         grid-template-columns: 1fr;
-        gap: 0;
-        padding: 52px 0 76px;
+        gap: 28px;
+        min-height: 0;
+    }
+
+    .hero-panel {
+        width: 92%;
+        min-height: 0;
+        margin-top: 24px;
+        padding: 28px 22px 34px;
+    }
+
+    .hero-visual,
+    .hero-copy {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .hero-visual {
+        width: min(100%, 280px);
+        margin-bottom: 8px;
     }
 
     .hero-copy h1 {
@@ -363,30 +476,8 @@ a {
         max-width: 320px;
     }
 
-    .hero-visual {
-        min-height: 300px;
-        margin-top: 20px;
-    }
-
-    .portrait {
-        width: 230px;
-        height: 230px;
-        transform: translateX(-70px);
-    }
-
-    .hero-roles {
-        left: 30%;
-        width: 75%;
-        gap: 12px;
-        font-size: 0.68rem;
-    }
-
-    .hero-roles span {
-        padding: 9px 8px 9px 50%;
-    }
-
     .scroll-cue {
-        left: 6%;
+        left: 4%;
     }
 
     .content-section {
@@ -401,6 +492,19 @@ a {
 
     .about-section .eyebrow {
         grid-column: auto;
+    }
+
+    .showcase-section {
+        width: 88%;
+    }
+
+    .showcase-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .showcase-copy h2 {
+        font-size: 2.45rem;
     }
 
     .content-section h2 {
@@ -423,15 +527,8 @@ a {
     }
 }
 
-/*
-    This accessibility media query checks whether someone prefers less motion.
-    A simpler alternative is to remove the entrance animation for everyone.
-*/
+/* Turn off smooth scrolling for people who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-    .hero-roles {
-        animation: none;
-    }
-
     html {
         scroll-behavior: auto;
     }
