@@ -3,16 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adria Posman's Portfolio</title>
+    <meta name="description" content="Adria Posman's portfolio: web development, database development, and graphic design.">
+    <title>Adria Posman | Portfolio</title>
+    <!-- Load the stylesheet from the same folder as this page. -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-    <section id="about">
-        <h1>About Me</h1>
-        <p>Hello! I'm Adria Posman, a passionate web developer with a love for creating beautiful and functional websites. I specialize in front-end development and have experience with various web technologies.</p>
+    <!-- The hero contains the navigation, background video, and introduction. -->
+    <header class="site-header" id="home">
+        <video class="background-video" autoplay muted loop playsinline poster="images/night-sky-header-poster.jpg" aria-hidden="true">
+            <source src="video/night-sky-header.mp4" type="video/mp4">
+        </video>
+        <div class="hero-shade"></div>
+
+        <!-- Main page navigation. Home is highlighted because this is the home page. -->
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="site-mark" href="#home">AP<span>.</span></a>
+            <ul>
+                <li><a class="nav-link active" href="#home" aria-current="page">Home</a></li>
+                <li><a class="nav-link" href="#about">About</a></li>
+                <li><a class="nav-link" href="#work">Work</a></li>
+                <li><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- The portrait and animated role labels introduce Adria. -->
+        <div class="hero-content">
+            <div class="hero-copy">
+                <p class="eyebrow">WEB · DATA · DESIGN</p>
+                <h1>Adria<br>Posman</h1>
+                <p class="hero-intro">Thoughtful digital work, built with curiosity and care.</p>
+                <a class="text-link" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-roles" aria-label="Web Developer, Database Developer, Graphic Designer">
+                    <span>Web Developer</span>
+                    <span>Database Developer</span>
+                    <span>Graphic Designer</span>
+                </div>
+                <img class="portrait" src="images/adria-portrait-800.jpg" alt="Portrait of Adria Posman">
+            </div>
+        </div>
+        <a class="scroll-cue" href="#about">Scroll to explore <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main>
+        <!-- A short introduction section. -->
+        <section class="content-section about-section" id="about">
+            <p class="eyebrow">A LITTLE ABOUT ME</p>
+            <h2>Making ideas<br>work beautifully.</h2>
+            <p class="section-copy">I bring web development, database thinking, and graphic design together to make digital experiences that feel clear, useful, and considered.</p>
+        </section>
+
+        <!-- A small selection of visual projects from the local image collection. -->
+        <section class="content-section work-section" id="work">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SELECTED PROJECTS</p>
+                    <h2>Work</h2>
+                </div>
+                <p class="section-note">A few things made with care.</p>
+            </div>
+            <div class="project-grid">
+                <article class="project-item">
+                    <img src="images/new-media-fan-page-600.jpg" alt="Artwork for a new media fan page project" loading="lazy">
+                    <h3>New Media Fan Page</h3>
+                    <p>Web design · Visual storytelling</p>
+                </article>
+                <article class="project-item">
+                    <img src="images/spatial-walking-path-600.jpg" alt="Spatial walking path project artwork" loading="lazy">
+                    <h3>Spatial Walking Path</h3>
+                    <p>Experience design · Research</p>
+                </article>
+                <article class="project-item">
+                    <img src="images/project-oasis-600.jpg" alt="Project Oasis artwork" loading="lazy">
+                    <h3>Project Oasis</h3>
+                    <p>Digital concept · Graphic design</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact destination for the navigation. -->
+        <section class="content-section contact-section" id="contact">
+            <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+            <h2>Let's make<br>something matter.</h2>
+            <p class="section-copy">I'm open to thoughtful collaborations across web, data, and design.</p>
+        </section>
+    </main>
+
+    <!-- A small footer closes the page. -->
+    <footer class="site-footer">
+        <p>© 2026 Adria Posman</p>
+        <a href="#home">Back to top ↑</a>
+    </footer>
+</body>
+</html> 

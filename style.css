@@ -1,0 +1,438 @@
+/* The page background moves from galaxy blue to deep teal. */
+body {
+    margin: 0;
+    background: linear-gradient(180deg, #0B1530 0%, #0B1530 52%, #0F3D4A 100%);
+    color: #EEF1F8;
+    font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+/*
+    The * universal selector applies box sizing to every element.
+    A simpler alternative is to add box-sizing to each element style separately.
+*/
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    color: inherit;
+}
+
+/* The top banner uses the local video as a full-size background. */
+.site-header {
+    position: relative;
+    display: flex;
+    min-height: 680px;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0 8%;
+    background-color: #0B1530;
+}
+
+.background-video,
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.background-video {
+    object-fit: cover;
+    opacity: 0.48;
+}
+
+.hero-shade {
+    background: linear-gradient(90deg, rgba(11, 21, 48, 0.96) 0%, rgba(11, 21, 48, 0.78) 50%, rgba(11, 21, 48, 0.48) 100%);
+}
+
+/* The navigation sits above the video and highlights the current page. */
+.site-nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 88px;
+    border-bottom: 1px solid rgba(238, 241, 248, 0.18);
+}
+
+.site-mark {
+    color: #EEF1F8;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-mark span {
+    color: #F5D76E;
+}
+
+.site-nav ul {
+    display: flex;
+    gap: 34px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav .nav-link {
+    padding: 10px 0;
+    color: #A9B4CC;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav a.active {
+    color: #F5D76E;
+}
+
+.site-nav a.active {
+    border-bottom: 2px solid #F5D76E;
+}
+
+/* Arrange the introduction and portrait side by side on larger screens. */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 36px;
+    padding: 48px 0 68px;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    margin: 0 0 18px;
+    color: #F5D76E;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.hero-copy h1 {
+    margin: 0;
+    font-size: 5.2rem;
+    font-weight: 500;
+    line-height: 0.98;
+}
+
+.hero-intro,
+.section-copy,
+.section-note,
+.project-item p {
+    color: #A9B4CC;
+    line-height: 1.7;
+}
+
+.hero-intro {
+    max-width: 370px;
+    margin: 22px 0 28px;
+    font-size: 1.08rem;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #F5D76E;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.text-link:hover,
+.site-footer a:hover {
+    color: #EEF1F8;
+}
+
+/*
+   Absolute positioning layers the role labels behind the round portrait.
+   A simpler static version could place the labels below the portrait in normal page flow.
+   The keyframe animation slides the labels into view; remove the animation property
+   and keep the final transform to show them without motion.
+*/
+.hero-visual {
+    position: relative;
+    display: flex;
+    min-height: 390px;
+    align-items: center;
+    justify-content: center;
+}
+
+.portrait {
+    position: relative;
+    z-index: 2;
+    width: 300px;
+    height: 300px;
+    border: 5px solid rgba(245, 215, 110, 0.85);
+    border-radius: 50%;
+    object-fit: cover;
+    transform: translateX(-50px);
+}
+
+.hero-roles {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 42%;
+    display: flex;
+    width: 85%;
+    max-width: 390px;
+    flex-direction: column;
+    gap: 18px;
+    color: #EEF1F8;
+    font-size: 0.95rem;
+    transform: translate(0, -50%);
+    animation: roles-enter 900ms ease-out both;
+}
+
+.hero-roles span {
+    padding: 10px 12px 10px 50%;
+    border: 1px solid rgba(245, 215, 110, 0.42);
+    border-radius: 2px;
+    background: rgba(11, 21, 48, 0.78);
+    white-space: nowrap;
+}
+
+@keyframes roles-enter {
+    from {
+        opacity: 0;
+        transform: translate(-22px, -50%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, -50%);
+    }
+}
+
+/* Place the small scroll prompt along the bottom edge of the hero. */
+.scroll-cue {
+    position: absolute;
+    z-index: 2;
+    bottom: 26px;
+    left: 8%;
+    color: #A9B4CC;
+    font-size: 0.78rem;
+    text-decoration: none;
+}
+
+.scroll-cue span {
+    margin-left: 8px;
+    color: #F5D76E;
+}
+
+/* Give the main page sections a calm, readable width. */
+.content-section {
+    width: min(100% - 16%, 1120px);
+    margin: 0 auto;
+    padding: 112px 0;
+}
+
+.content-section h2 {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 1.12;
+}
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+}
+
+.about-section .eyebrow {
+    grid-column: 1 / -1;
+}
+
+.section-copy {
+    max-width: 470px;
+    margin: 8px 0 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 34px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-note {
+    margin: 0 0 7px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.project-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid rgba(238, 241, 248, 0.18);
+    object-fit: cover;
+}
+
+.project-item h3 {
+    margin: 16px 0 4px;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.project-item p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.contact-section {
+    padding-bottom: 120px;
+}
+
+.contact-section .section-copy {
+    margin-top: 20px;
+}
+
+/* Keep the footer simple and aligned with the page content. */
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 8%;
+    border-top: 1px solid rgba(238, 241, 248, 0.18);
+    color: #A9B4CC;
+    font-size: 0.8rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer a {
+    color: #F5D76E;
+    text-decoration: none;
+}
+
+/* Stack content and reduce spacing for phones and narrow windows. */
+@media (max-width: 700px) {
+    .site-header {
+        min-height: 760px;
+        padding: 0 6%;
+    }
+
+    .site-nav {
+        min-height: 72px;
+    }
+
+    .site-nav ul {
+        gap: 15px;
+    }
+
+    .site-nav .nav-link {
+        font-size: 0.78rem;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 52px 0 76px;
+    }
+
+    .hero-copy h1 {
+        font-size: 4rem;
+    }
+
+    .hero-intro {
+        max-width: 320px;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+        margin-top: 20px;
+    }
+
+    .portrait {
+        width: 230px;
+        height: 230px;
+        transform: translateX(-70px);
+    }
+
+    .hero-roles {
+        left: 30%;
+        width: 75%;
+        gap: 12px;
+        font-size: 0.68rem;
+    }
+
+    .hero-roles span {
+        padding: 9px 8px 9px 50%;
+    }
+
+    .scroll-cue {
+        left: 6%;
+    }
+
+    .content-section {
+        width: 88%;
+        padding: 82px 0;
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-section .eyebrow {
+        grid-column: auto;
+    }
+
+    .content-section h2 {
+        font-size: 2.45rem;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .site-footer {
+        padding: 22px 6%;
+    }
+}
+
+/*
+    This accessibility media query checks whether someone prefers less motion.
+    A simpler alternative is to remove the entrance animation for everyone.
+*/
+@media (prefers-reduced-motion: reduce) {
+    .hero-roles {
+        animation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
