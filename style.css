@@ -132,6 +132,7 @@ section {
 /* The panel matches the page gradient and has a subtle left edge. */
 .hero-panel {
     position: relative;
+    max-width: 90%;
     margin: 38px 7% 0;
     padding: 40px;
     border: 1px solid rgba(238, 241, 248, 0.18);
@@ -144,40 +145,52 @@ section {
 .background-video,
 .hero-shade {
     position: absolute;
-    top: 20px;
-    left: 20px;
-    width: calc(100% - 40px);
-    height: calc(100% - 40px);
+    top: 40px;
+    left: 40px;
+    right: 40px;
+    bottom: 40px;
+    width: auto;
+    height: auto;
     border-radius: 12px;
 }
 
 .background-video {
     z-index: 0;
+    object-position: center 30%;    /* shows the center of the video (the mountains) */
+    opacity: 0.95;
+    width: calc(100% - 80px);
+    height: calc(100% - 80px);
     object-fit: cover;
-    object-position: bottom;    /* shows the bottom of the video (the mountains) */
-    opacity: 0.62;
 }
 
 .hero-shade {
     z-index: 1;
     background: rgba(11, 21, 48, 0.3);
 }
+/* The name and subtitle slide out from behind the photo */
+.hero-slide {
+    animation: slide-out 1s ease-out both;
+}
 
+/* The subtitle starts a little after the name */
+.eyebrow.hero-slide.hero-intro {
+    animation-delay: 0.3s;
+}
 /* Arrange the portrait on the left and introduction on the right. */
 .hero-content {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: 340px, 1fr; /* photo column, then text column */
+    grid-template-columns: 340px 1fr; /* photo column, then text column */
     align-items: center;
-    gap: 48px;
-    min-height: 380px; /*height of the hero panel, so the video is visible behind it*/
+    gap: 0;
+    min-height: 380px; /* keeps the hero panel tall enough for the photo */
+    padding-left: 0; /* the space that used to be the gap */
 }
 
 .hero-copy {
-    grid-column: 2;
-    grid-row: 1;
-    padding-right: 32px;
+    padding: 0 32px 0 148px;  /* the space that used to be the gap */
+    overflow: hidden;       /* hides the text until it slides past the photo's edge */
 }
 
 .eyebrow {
@@ -193,6 +206,7 @@ section {
     font-size: 3.6rem;
     font-weight: 500;
     line-height: 1;
+    letter-spacing: 0.1em;
 }
 
 .hero-intro,
@@ -204,9 +218,11 @@ section {
 }
 
 .hero-intro {
+    margin-left: auto;    /* pushes the short intro line to the right edge too */
     max-width: 370px;
     margin: 22px 0 28px;
     font-size: 1.08rem;
+    letter-spacing: 0.1em;
 }
 
 .text-link {
@@ -268,7 +284,16 @@ section {
     text-decoration: none;
     transition: background-color 180ms ease, color 180ms ease;
 }
+.hero-copy h1,
+.hero-copy .eyebrow,
+.hero-copy .hero-intro {
+    text-align: left;
+}
 
+.hero-copy .hero-intro {
+    margin-left: 0; 
+    margin-right: 0;
+}
 .hero-button:hover {
     background: #EEF1F8;
 }
@@ -289,9 +314,9 @@ section {
 
 /* Give the main page sections a calm, readable width. */
 .content-section {
-    width: min(100% - 16%, 1120px);
-    margin: 0 auto;
-    padding: 112px 0;
+    width: auto;
+    margin: 0 7%;
+    padding: 60px 0;
 }
 
 .content-section h2 {
@@ -313,28 +338,32 @@ section {
 
 /* Show the Durango project preview beside its title and details. */
 .showcase-section {
-    width: 80%;
-    max-width: 1200px;
+    width: auto;
+    max-width: none;
 }
 
 .showcase-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start;
     gap: 48px;
 }
 
 .showcase-image {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: auto;
     border: 1px solid rgba(238, 241, 248, 0.24);
-    border-radius: 8px;
-    object-fit: cover;
+    border-radius: 12px;
+   
 }
 
-.showcase-copy {
+.showcase-details {
     text-align: justify;
+}
+.showcase-copy,
+.showcase-copy p {
+    text-align: right;
 }
 
 .showcase-copy .eyebrow {
@@ -345,12 +374,14 @@ section {
     margin-bottom: 18px;
     color: #EEF1F8;
     font-size: 2.7rem;
+    text-align: right;
 }
 
 .showcase-subtitle {
     margin-bottom: 20px;
     color: #F5D76E;
-    font-size: 1.2rem;
+    font-size: 2rem;
+    text-align: right;
 }
 
 .showcase-detail {
@@ -435,7 +466,7 @@ section {
 .site-footer {
     display: flex;
     justify-content: space-between;
-    padding: 24px 8%;
+    padding: 24px 7%;
     border-top: 1px solid rgba(238, 241, 248, 0.18);
     color: #A9B4CC;
     font-size: 0.8rem;
@@ -449,7 +480,27 @@ section {
     color: #F5D76E;
     text-decoration: none;
 }
+/* accessibility: highlight the link when tabbing through the page */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
+    .hero-slide {
+        animation: none;
+    }
+}
+/* The animation itself: start hidden to the left, end in place */
+@keyframes slide-out {
+    from {
+        transform: translateX(-110%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
 /* Mobile and narrow windows. */
 @media (max-width: 700px) {
     .site-header {
@@ -534,7 +585,7 @@ section {
     }
 
     .scroll-cue {
-        left: 4%;
+        left: 7%;
     }
 
     /* Rest of the page */
@@ -558,13 +609,18 @@ section {
 
     .showcase-layout {
         display: grid;
-        grid-template-columns: 1.6fr 1fr;
+        grid-template-columns: 1fr;
         align-items: center;
-        gap: 48px;
+        gap: 28px;
     }
 
     .showcase-copy h2 {
-        font-size: 2.45rem;
+        font-size: 2.0rem;
+    }
+
+    .showcase-copy h2,
+    .showcase-subtitle {
+        text-align: left;
     }
 
     .content-section h2 {
