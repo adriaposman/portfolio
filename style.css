@@ -161,6 +161,7 @@ section {
     width: calc(100% - 80px);
     height: calc(100% - 80px);
     object-fit: cover;
+    object-position: center 65%;
 }
 
 .hero-shade {
@@ -184,13 +185,17 @@ section {
     grid-template-columns: 340px 1fr; /* photo column, then text column */
     align-items: center;
     gap: 0;
-    min-height: 380px; /* keeps the hero panel tall enough for the photo */
+    min-height: 480px; /* keeps the hero panel tall enough for the photo */
     padding-left: 0; /* the space that used to be the gap */
 }
 
 .hero-copy {
-    padding: 0 32px 0 148px;  /* the space that used to be the gap */
-    overflow: hidden;       /* hides the text until it slides past the photo's edge */
+    display: flex;
+    flex-direction: column;
+    align-items: center;     /* centers every line, whatever its own margins or alignment */
+    text-align: center;
+    padding: 0 32px;
+    overflow: hidden;
 }
 
 .eyebrow {
@@ -203,10 +208,15 @@ section {
 
 .hero-copy h1 {
     margin: 0 0 12px;
-    font-size: 3.6rem;
+    font-size: 5.0rem;
     font-weight: 500;
     line-height: 1;
     letter-spacing: 0.1em;
+}
+.hero-copy p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .hero-intro,
@@ -287,7 +297,7 @@ section {
 .hero-copy h1,
 .hero-copy .eyebrow,
 .hero-copy .hero-intro {
-    text-align: left;
+    text-align: center;
 }
 
 .hero-copy .hero-intro {
@@ -408,9 +418,10 @@ section {
 }
 
 .showcase-copy {
+    position: right 0;
     grid-column: 2;
     grid-row: 1;
-    max-width: 25rem;
+    max-width: 60rem;
     text-align: right;
 }
 
@@ -433,7 +444,7 @@ section {
     text-align: right;
 }
 
-@media (min-width: 761px) {
+@media (min-width: 760px) {
     .showcase-subtitle {
         transform: translateY(-4px);
     }
@@ -442,13 +453,20 @@ section {
 .showcase-detail {
     margin-bottom: 10px;
     color: #A9B4CC;
+    align-items: right;
 }
 
 .showcase-copy {
+    position: right 0;
     text-align: right;
 }
-p.showcase-intent {
-    text-align: justify;
+p.showcase-intent {  
+    
+    max-width: 40rem;        /* same width as the column above */
+    margin: 0 0 10px auto;   /* auto pushes it to the right; 10px matches .showcase-detail */
+    color: #A9B4CC;
+    line-height: normal;     /* same leading as the Built with / Context lines */
+    text-align: right;
 }
 
 .showcase-actions {
@@ -634,8 +652,11 @@ p.showcase-intent {
     }
 
     .showcase-dialog-copy {
-        max-height: 40vh;
+        height: auto;
+        max-height: none;
+        overflow: visible;
     }
+    
 }
 
 .section-copy {
@@ -734,16 +755,21 @@ p.showcase-intent {
 /* Mobile and narrow windows. */
 @media (max-width: 700px) {
     .site-header {
-        padding-top: 72px;
+        margin-top: 0;
+        padding-top: 0;
         padding-bottom: 65px;
     }
-
+   
     .site-nav {
-        min-height: 72px;
-        padding: 8px 4%;
-        gap: 14px;
+        position: static;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 4%;
+        
     }
-
+.site-nav a {
+        
+    }
     .site-mark {
         gap: 6px;
         font-size: 0.95rem;
@@ -754,12 +780,15 @@ p.showcase-intent {
     }
 
     .site-nav ul {
-        gap: 12px;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        
     }
 
     .site-nav .nav-link {
         padding: 10px 0;
-        font-size: 0.72rem;
+        font-size: 1.25rem;
     }
 
     /* Hero box: smaller frame on phones */
@@ -779,14 +808,16 @@ p.showcase-intent {
 
     /* Photo on top, text underneath */
     .hero-content {
+        padding-top: 40px;
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 0;
         min-height: 0;
     }
 
     .hero-visual,
     .hero-copy {
-        grid-column: 1;
+        padding: 0 32px;        /* equal on both sides */
+        overflow: hidden;
         grid-row: auto;
     }
 
@@ -885,15 +916,27 @@ p.showcase-intent {
     .showcase-dialog-content {
         grid-template-columns: 1fr;
         gap: 18px;
+        
     }
-
+    .showcase-dialog-concept {
+       height: auto;
+       max-height: none;
+       overflow: visible;
+    }
+      .showcase-dialog-interaction {
+       height: auto;
+       max-height: none;
+       overflow: visible;
+    }
     .showcase-dialog-image {
         height: auto;
         max-height: 34vh;
     }
 
     .showcase-dialog-copy {
-        max-height: 36vh;
+        height: auto;
+        max-height: none;
+        overflow: visible;
     }
 
     .showcase-dialog-layout > h2 {
@@ -920,9 +963,3 @@ p.showcase-intent {
     }
 }
 
-/* Turn off smooth scrolling for people who prefer reduced motion. */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
