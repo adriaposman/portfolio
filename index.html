@@ -49,16 +49,40 @@
         <section class="content-section showcase-section" id="showcase">
             <!-- The project preview sits beside its title and course details. -->
             <div class="showcase-layout">
-                <img class="showcase-image" src="images/durango-travel-600.jpg" alt="Preview of the Durango Travel tourism website">
+                <img class="showcase-image" src="images/durango-travel-600.jpg" alt="Preview of the Durango Travel tourism website" role="button" tabindex="0" aria-haspopup="dialog">
                 <div class="showcase-copy">
                     <h3 class="showcase-subtitle">Showcase Website Project</h3>
                     <h2>Durango Travel</h2>
                     <p class="showcase-detail"><strong>Built with:</strong> HTML and CSS</p>
-                    <p class="showcase-detail"><strong>Context:</strong> Finger Lakes Community College, CSC 162 Project 2</p>
-                    <a class="showcase-button" href="#work">Explore my work ↓</a>
+                    <p class="showcase-detail"><strong>Context:</strong> Finger Lakes Community College, CSC 162 Project</p>
+                    <p class="showcase-detail showcase-intent"><strong>Intent:</strong> To create a tourism website for the city of Durango, Colorado. A four-page tourism website for Durango, Colorado, built in HTML and CSS for CSC 162 Project 2.</p>
+                    <div class="showcase-actions">
+                        <button class="showcase-more-button" type="button" aria-haspopup="dialog" aria-controls="showcase-details-dialog">Show more details</button>
+                        <a class="showcase-button" href="#work">Explore my work ↓</a>
+                    </div>
                 </div>
             </div>
         </section>
+        <dialog class="showcase-dialog" id="showcase-details-dialog" aria-labelledby="showcase-dialog-title">
+            <form method="dialog" class="showcase-dialog-close-form">
+                <button class="showcase-dialog-close" type="submit" aria-label="Close project details">×</button>
+            </form>
+            <div class="showcase-dialog-layout">
+                <h2 id="showcase-dialog-title">Durango Travel</h2>
+                <div class="showcase-dialog-content">
+                    <img class="showcase-dialog-image" src="images/durango-travel-600.jpg" alt="Expanded preview of the Durango Travel tourism website">
+                    <div class="showcase-dialog-side">
+                        <h3 class="showcase-dialog-section-title" id="showcase-dialog-section-title">Concept &amp; Intent</h3>
+                        <div class="showcase-dialog-copy">
+                                    <p id="showcase-dialog-concept">The site invites travelers to picture themselves in Durango. A mountain banner and the headline “Go where the mountains move you!” set the mood, and the homepage highlights three reasons to visit: local coffee, craft brews and restaurants along historic Main Avenue; the historic steam train through the San Juan Mountains; and trails from easy riverside walks to alpine summits.</p>
+                                    <h3 id="showcase-dialog-interaction-title">Interaction &amp; Build</h3>
+                                    <p id="showcase-dialog-interaction">Visitors move between four pages, including Plan Your Trip and Things to Do, using the navigation bar at the top. Each highlight pairs a photo with a short heading and description inside a light content card over a dark background, and the footer gives a way to get in touch.</p>
+                        </div>
+                                <button class="showcase-website-button" id="showcase-website-button" type="button" disabled>Open website (coming soon)</button>
+                    </div>
+                </div>
+            </div>
+        </dialog>
         <!-- A small selection of visual projects from the local image collection. -->
         <section class="content-section work-section" id="work">
             <div class="section-heading">
@@ -70,17 +94,17 @@
             </div>
             <div class="project-grid">
                 <article class="project-item">
-                    <img src="images/new-media-fan-page-600.jpg" alt="Artwork for a new media fan page project" loading="lazy">
+                    <img src="images/new-media-fan-page-600.jpg" alt="Artwork for a new media fan page project" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
                     <h3>New Media Fan Page</h3>
                     <p>Web design · Visual storytelling</p>
                 </article>
                 <article class="project-item">
-                    <img src="images/spatial-walking-path-600.jpg" alt="Spatial walking path project artwork" loading="lazy">
+                    <img src="images/spatial-walking-path-600.jpg" alt="Spatial walking path project artwork" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
                     <h3>Spatial Walking Path</h3>
                     <p>Experience design · Research</p>
                 </article>
                 <article class="project-item">
-                    <img src="images/project-oasis-600.jpg" alt="Project Oasis artwork" loading="lazy">
+                    <img src="images/project-oasis-600.jpg" alt="Project Oasis artwork" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
                     <h3>Project Oasis</h3>
                     <p>Digital concept · Graphic design</p>
                 </article>
@@ -89,8 +113,15 @@
         <!-- A short introduction section. -->
         <section class="content-section about-section" id="about">
             <p class="eyebrow">A LITTLE ABOUT ME</p>
-            <h2>Making ideas<br>work beautifully.</h2>
-            <p class="section-copy">I bring web development, database thinking, and graphic design together to make digital experiences that feel clear, useful, and considered.</p>
+            <h2>Curious by Nature.<br>Clear by design.</h2>
+            <div class="about-copy">
+                <p>Before design and website development, I worked in databases and information systems, learning how data is structured, stored and connected. Caregiving taught me how much the small details matter, and that behind every person is their own story. Today I bring both sides together, from building the database to designing the screen a person actually sees.</p>
+                <p>I’m drawn to projects where creativity and logic meet. Design lets me express ideas, and code lets me bring them to life. When I’m not working, I’m spending time with my family or exploring the outdoors.</p>
+            </div>
+            <div class="about-biography">
+                <p class="eyebrow">BIOGRAPHY</p>
+                <p>Technology taught me how systems work. Caring for people with dementia taught me that everyone deserves to feel capable and respected, especially when things feel confusing. Everything I build starts with these questions: what is this person trying to do, and how can I create a beneficial solution? As a web developer, graphic designer and database developer with a non-traditional path, I understand how data moves behind the scenes. I use that to organize information around what people are looking for, so they can find what they need, finish what they came to do, and leave feeling confident.</p>
+            </div>
         </section>
         <!-- Contact destination for the navigation. -->
         <section class="content-section contact-section" id="contact">
@@ -111,6 +142,84 @@
         const navLinks = document.querySelectorAll(".site-nav .nav-link");
         const pageSections = document.querySelectorAll("header[id], main section[id]");
         const siteNav = document.querySelector(".site-nav");
+        const showcaseDetailsButton = document.querySelector(".showcase-more-button");
+        const showcaseDetailsDialog = document.querySelector("#showcase-details-dialog");
+        const showcasePreview = document.querySelector(".showcase-image");
+        const showcaseDialogImage = document.querySelector(".showcase-dialog-image");
+        const showcaseDialogTitle = document.querySelector("#showcase-dialog-title");
+        const showcaseDialogSectionTitle = document.querySelector("#showcase-dialog-section-title");
+        const showcaseDialogConcept = document.querySelector("#showcase-dialog-concept");
+        const showcaseDialogInteractionTitle = document.querySelector("#showcase-dialog-interaction-title");
+        const showcaseDialogInteraction = document.querySelector("#showcase-dialog-interaction");
+        const showcaseWebsiteButton = document.querySelector("#showcase-website-button");
+        const projectImageSelector = ".showcase-image, .project-item img";
+        const originalShowcaseDetails = {
+            title: showcaseDialogTitle.textContent,
+            sectionTitle: showcaseDialogSectionTitle.textContent,
+            concept: showcaseDialogConcept.textContent,
+            interactionTitle: showcaseDialogInteractionTitle.textContent,
+            interaction: showcaseDialogInteraction.textContent,
+            imageAlt: showcasePreview.alt
+        };
+
+        function openProjectDetails(image) {
+            const projectCard = image.closest(".project-item");
+            showcaseDialogImage.src = image.src;
+            showcaseDialogImage.alt = image.alt;
+
+            if (projectCard) {
+                const projectTitle = projectCard.querySelector("h3");
+                const projectDescription = projectCard.querySelector("p");
+
+                if (!projectTitle || !projectDescription) {
+                    throw new Error("Each project image needs a project heading and description.");
+                }
+
+                showcaseDialogTitle.textContent = projectTitle.textContent.trim();
+                showcaseDialogSectionTitle.textContent = "Project Overview";
+                showcaseDialogConcept.textContent = projectDescription.textContent.trim();
+                showcaseDialogInteractionTitle.hidden = true;
+                showcaseDialogInteraction.hidden = true;
+                showcaseWebsiteButton.hidden = true;
+            } else {
+                showcaseDialogTitle.textContent = originalShowcaseDetails.title;
+                showcaseDialogSectionTitle.textContent = originalShowcaseDetails.sectionTitle;
+                showcaseDialogConcept.textContent = originalShowcaseDetails.concept;
+                showcaseDialogInteractionTitle.textContent = originalShowcaseDetails.interactionTitle;
+                showcaseDialogInteraction.textContent = originalShowcaseDetails.interaction;
+                showcaseDialogInteractionTitle.hidden = false;
+                showcaseDialogInteraction.hidden = false;
+                showcaseWebsiteButton.hidden = false;
+            }
+
+            showcaseDetailsDialog.showModal();
+        }
+
+        showcaseDetailsButton.addEventListener("click", () => openProjectDetails(showcasePreview));
+
+        const mainContent = document.querySelector("main");
+        mainContent.addEventListener("click", event => {
+            if (!(event.target instanceof Element)) {
+                return;
+            }
+
+            const image = event.target.closest(projectImageSelector);
+            if (image) {
+                openProjectDetails(image);
+            }
+        });
+
+        mainContent.addEventListener("keydown", event => {
+            if (!(event.target instanceof Element) || (event.key !== "Enter" && event.key !== " ")) {
+                return;
+            }
+
+            const image = event.target.closest(projectImageSelector);
+            if (image) {
+                event.preventDefault();
+                openProjectDetails(image);
+            }
+        });
 
         function updateActiveLink() {
             let currentSection = "home";

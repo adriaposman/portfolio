@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Adria Posman's portfolio: web development, database development, and graphic design.">
+    <title>Adria Posman | Portfolio</title>
+    <!-- Load the stylesheet from the same folder as this page. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- The hero contains the navigation, background video, and introduction. -->
+    <header class="site-header" id="home">
+        <!-- This navigation stays at the top and highlights the current section. -->
+   <nav class="site-nav" aria-label="Main navigation">
+    <a class="site-mark" href="#home">
+        <img src="images/logo.svg" alt="Logo">
+        <span>Adria Posman</span>
+    </a>
+    <ul class="nav-links">
+        <li><a class="nav-link active" href="#home" aria-current="page">Home</a></li>
+        <li><a class="nav-link" href="#showcase">Showcase</a></li>
+        <li><a class="nav-link" href="#work">Work</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+    </ul>
+    </nav>
+
+        <!-- The video fills most of this panel, behind the introduction and portrait. -->
+        <div class="hero-panel">
+            <video class="background-video" autoplay muted loop playsinline poster="images/night-sky-header-poster.jpg" aria-hidden="true">
+                <source src="video/night-sky-header.mp4" type="video/mp4">
+            </video>
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+                <div class="hero-copy">
+                    <h1 class="hero-slide">Adria Posman</h1>
+                    <p class="eyebrow hero-slide">WEBSITE DEVELOPMENT · DATABASE DEVELOPMENT · GRAPHIC DESIGN</p>
+                    <p class="hero-intro hero-slide">Curious by nature. Creative by design.</p>
+                </div>
+                <div class="hero-visual">
+                    <img class="portrait" src="images/adria-portrait-800.jpg" alt="Portrait of Adria Posman">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section showcase-section" id="showcase">
+            <!-- The project preview sits beside its title and course details. -->
+            <div class="showcase-layout">
+                <img class="showcase-image" src="images/durango-travel-600.jpg" alt="Preview of the Durango Travel tourism website">
+                <div class="showcase-copy">
+                    <h3 class="showcase-subtitle">Showcase Website Project</h3>
+                    <h2>Durango Travel</h2>
+                    <p class="showcase-detail"><strong>Built with:</strong> HTML and CSS</p>
+                    <p class="showcase-detail"><strong>Context:</strong> Finger Lakes Community College, CSC 162 Project 2</p>
+                    <a class="showcase-button" href="#work">Explore my work ↓</a>
+                </div>
+            </div>
+        </section>
+        <!-- A small selection of visual projects from the local image collection. -->
+        <section class="content-section work-section" id="work">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SELECTED PROJECTS</p>
+                    <h2>Work</h2>
+                </div>
+                <p class="section-note">A few things made with care.</p>
+            </div>
+            <div class="project-grid">
+                <article class="project-item">
+                    <img src="images/new-media-fan-page-600.jpg" alt="Artwork for a new media fan page project" loading="lazy">
+                    <h3>New Media Fan Page</h3>
+                    <p>Web design · Visual storytelling</p>
+                </article>
+                <article class="project-item">
+                    <img src="images/spatial-walking-path-600.jpg" alt="Spatial walking path project artwork" loading="lazy">
+                    <h3>Spatial Walking Path</h3>
+                    <p>Experience design · Research</p>
+                </article>
+                <article class="project-item">
+                    <img src="images/project-oasis-600.jpg" alt="Project Oasis artwork" loading="lazy">
+                    <h3>Project Oasis</h3>
+                    <p>Digital concept · Graphic design</p>
+                </article>
+            </div>
+        </section>
+        <!-- A short introduction section. -->
+        <section class="content-section about-section" id="about">
+            <p class="eyebrow">A LITTLE ABOUT ME</p>
+            <h2>Making ideas<br>work beautifully.</h2>
+            <p class="section-copy">I bring web development, database thinking, and graphic design together to make digital experiences that feel clear, useful, and considered.</p>
+        </section>
+        <!-- Contact destination for the navigation. -->
+        <section class="content-section contact-section" id="contact">
+            <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+            <h2>Let's make<br>something matter.</h2>
+            <p class="section-copy">I'm open to thoughtful collaborations across web, data, and design.</p>
+        </section>
+    </main>
+
+    <!-- A small footer closes the page. -->
+    <footer class="site-footer">
+        <p>Copyright &copy; 2026 Adria Posman. All Rights Reserved.</p>
+        <a href="#home">Back to top ↑</a>
+    </footer>
+    <!-- Highlight the navigation link for the section currently at the top. -->
+    <script>
+        // querySelectorAll collects every match; querySelector would return only one.
+        const navLinks = document.querySelectorAll(".site-nav .nav-link");
+        const pageSections = document.querySelectorAll("header[id], main section[id]");
+        const siteNav = document.querySelector(".site-nav");
+
+        function updateActiveLink() {
+            let currentSection = "home";
+
+            for (const section of pageSections) {
+                // offsetTop and scrollY compare each section's document position to the scroll.
+                if (window.scrollY + siteNav.offsetHeight + 40 >= section.offsetTop) {
+                    currentSection = section.id;
+                }
+            }
+
+            // The final section may not scroll all the way to the top of the page.
+            const lastSection = pageSections[pageSections.length - 1];
+            if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+                currentSection = lastSection.id;
+            }
+
+            for (const link of navLinks) {
+                const isCurrent = link.getAttribute("href") === `#${currentSection}`;
+                link.classList.toggle("active", isCurrent);
+
+                if (isCurrent) {
+                    link.setAttribute("aria-current", "page");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", updateActiveLink);
+        window.addEventListener("load", updateActiveLink);
+    </script>
+</body>
+</html> 

@@ -1,0 +1,651 @@
+/* =========================================================
+   Adria Posman – Portfolio stylesheet
+
+   NIGHT SKY COLOUR GUIDE (from my artwork)
+   #0B1530  Galaxy blue    – page background, button text
+   #0F3D4A  Deep teal      – bottom of the background gradient
+   #F5D76E  Starlight yellow – buttons, links, hover
+   #EEF1F8  Moonlight      – main text
+   #A9B4CC  Mist           – smaller grey-blue text
+   #2B3858  Soft line      – borders and dividers
+   #111C3A  Box blue       – background of the boxes
+   ========================================================= */
+
+
+/* ---------- Whole page ---------- */
+/* The page background moves from galaxy blue to deep teal. */
+body {
+    margin: 0;
+    background: linear-gradient(180deg, #0B1530 0%, #0B1530 52%, #0F3D4A 100%);
+    color: #EEF1F8;
+    font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+/*
+    The * universal selector applies box sizing to every element.
+    A simpler alternative is to add box-sizing to each element style separately.
+*/
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+a {
+    color: inherit;
+}
+h1, h2, h3 {
+    margin: 0 0 15px;
+    line-height: 1.15;
+    font-weight: 600;
+}
+p {
+    margin: 0 0 16px;
+    text-align: justify;
+    hyphens: none;
+}
+section {
+    padding: 80px 0;
+    border-bottom: 1px solid #2B3858;
+}
+
+
+/* The hero keeps the body gradient visible around a centered panel. */
+.site-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-top: 76px;
+    padding-top: 76px;
+    padding-bottom: 70px;
+    background: #0B1530;
+}
+
+
+/* The navigation sits above the video and highlights the current page. */
+.site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 76px;
+    padding: 10px 7%;
+    background: rgba(11, 21, 48, 0.96);
+    border-bottom: 1px solid rgba(238, 241, 248, 0.18);
+}
+
+.site-mark {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #EEF1F8;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.site-logo {
+    display: block;
+    height: 60px;
+    width: auto;
+}
+.site-mark span {
+    color: #F5D76E;
+    line-height: 1.25;
+}
+
+.site-nav ul {
+    margin: 0;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    list-style: none;  
+    margin: 0;
+    padding: 0;
+}
+.site-nav .nav-link {
+    display: block;
+    padding: 12px 2px;
+    color: #A9B4CC;
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.site-nav .nav-link:hover {
+    text-decoration: none;
+}
+
+.site-nav .nav-link:hover,
+.site-nav a.active {
+    color: #F5D76E;
+}
+
+/* The panel matches the page gradient and has a subtle left edge. */
+.hero-panel {
+    position: relative;
+    max-width: 90%;
+    margin: 38px 7% 0;
+    padding: 40px;
+    border: 1px solid rgba(238, 241, 248, 0.18);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0B1530 0%, #0F3D4A 100%);
+    overflow: hidden;
+}
+
+/* Keep the moving video slightly inside the gradient panel. */
+.background-video,
+.hero-shade {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    right: 40px;
+    bottom: 40px;
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+}
+
+.background-video {
+    z-index: 0;
+    object-position: center 30%;    /* shows the center of the video (the mountains) */
+    opacity: 0.95;
+    width: calc(100% - 80px);
+    height: calc(100% - 80px);
+    object-fit: cover;
+}
+
+.hero-shade {
+    z-index: 1;
+    background: rgba(11, 21, 48, 0.3);
+}
+/* The name and subtitle slide out from behind the photo */
+.hero-slide {
+    animation: slide-out 1s ease-out both;
+}
+
+/* The subtitle starts a little after the name */
+.eyebrow.hero-slide.hero-intro {
+    animation-delay: 0.3s;
+}
+/* Arrange the portrait on the left and introduction on the right. */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 340px 1fr; /* photo column, then text column */
+    align-items: center;
+    gap: 0;
+    min-height: 380px; /* keeps the hero panel tall enough for the photo */
+    padding-left: 0; /* the space that used to be the gap */
+}
+
+.hero-copy {
+    padding: 0 32px 0 148px;  /* the space that used to be the gap */
+    overflow: hidden;       /* hides the text until it slides past the photo's edge */
+}
+
+.eyebrow {
+    margin: 0 0 18px;
+    color: #F5D76E;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.hero-copy h1 {
+    margin: 0 0 12px;
+    font-size: 3.6rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.1em;
+}
+
+.hero-intro,
+.section-copy,
+.section-note,
+.project-item p {
+    color: #A9B4CC;
+    line-height: 1.7;
+}
+
+.hero-intro {
+    margin-left: auto;    /* pushes the short intro line to the right edge too */
+    max-width: 370px;
+    margin: 22px 0 28px;
+    font-size: 1.08rem;
+    letter-spacing: 0.1em;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #F5D76E;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.text-link:hover,
+.site-footer a:hover {
+    color: #EEF1F8;
+}
+
+/* Layer the smaller video behind the rectangular portrait. */
+.hero-visual {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: stretch; /*photo column fills the height of the hero panel*/
+}
+
+.portrait-video {
+    display: none; /*hide the video behind portrait*/
+}
+
+.portrait {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;         /* rounded on the left only */
+    object-fit: cover;
+}
+
+.hero-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 24px 0;
+    color: #A9B4CC;
+}
+
+.hero-roles span {
+    padding-left: 14px;
+    border-left: 1px solid rgba(245, 215, 110, 0.65);
+}
+.hero-button {
+    align-self: flex-end;          /* pushes it to the right */
+    margin: 24px 7% 0;             /* 7% lines it up with the box edge */
+    padding: 12px 20px;
+    background: #F5D76E;
+    color: #0B1530;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+.hero-copy h1,
+.hero-copy .eyebrow,
+.hero-copy .hero-intro {
+    text-align: left;
+}
+
+.hero-copy .hero-intro {
+    margin-left: 0; 
+    margin-right: 0;
+}
+.hero-button:hover {
+    background: #EEF1F8;
+}
+/* Place the small scroll prompt along the bottom edge of the hero. */
+.scroll-cue {
+    position: absolute;
+    bottom: 26px;
+    right: 7%;
+    color: #A9B4CC;
+    font-size: 0.78rem;
+    text-decoration: none;
+}
+
+.scroll-cue span {
+    margin-left: 8px;
+    color: #F5D76E;
+}
+
+/* Give the main page sections a calm, readable width. */
+.content-section {
+    width: auto;
+    margin: 0 7%;
+    padding: 60px 0;
+}
+
+.content-section h2 {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 1.12;
+}
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+}
+
+.about-section .eyebrow {
+    grid-column: 1 / -1; /*grid column span across all columns*/
+}
+
+/* Show the Durango project preview beside its title and details. */
+.showcase-section {
+    width: auto;
+    max-width: none;
+}
+
+.showcase-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start;
+    gap: 48px;
+}
+
+.showcase-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(238, 241, 248, 0.24);
+    border-radius: 12px;
+   
+}
+
+.showcase-details {
+    text-align: justify;
+}
+.showcase-copy,
+.showcase-copy p {
+    text-align: right;
+}
+
+.showcase-copy .eyebrow {
+    margin-bottom: 12px;
+}
+
+.showcase-copy h2 {
+    margin-bottom: 18px;
+    color: #EEF1F8;
+    font-size: 2.7rem;
+    text-align: right;
+}
+
+.showcase-subtitle {
+    margin-bottom: 20px;
+    color: #F5D76E;
+    font-size: 2rem;
+    text-align: right;
+}
+
+.showcase-detail {
+    margin-bottom: 10px;
+    color: #A9B4CC;
+}
+
+.showcase-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 12px 18px;
+    border: 1px solid #F5D76E;
+    border-radius: 4px;
+    background: #F5D76E;
+    color: #0B1530;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.showcase-button:hover {
+    background: transparent;
+    color: #F5D76E;
+}
+
+.section-copy {
+    max-width: 100%;
+    margin: 8px 0 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 34px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-note {
+    margin: 0 0 7px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.project-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid rgba(238, 241, 248, 0.18);
+    object-fit: cover;
+}
+
+.project-item h3 {
+    margin: 16px 0 4px;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.project-item p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.contact-section {
+    padding-bottom: 120px;
+}
+
+.contact-section .section-copy {
+    margin-top: 20px;
+}
+
+/* Keep the footer simple and aligned with the page content. */
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 7%;
+    border-top: 1px solid rgba(238, 241, 248, 0.18);
+    color: #A9B4CC;
+    font-size: 0.8rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer a {
+    color: #F5D76E;
+    text-decoration: none;
+}
+/* accessibility: highlight the link when tabbing through the page */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-slide {
+        animation: none;
+    }
+}
+/* The animation itself: start hidden to the left, end in place */
+@keyframes slide-out {
+    from {
+        transform: translateX(-110%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+/* Mobile and narrow windows. */
+@media (max-width: 700px) {
+    .site-header {
+        padding-top: 72px;
+        padding-bottom: 65px;
+    }
+
+    .site-nav {
+        min-height: 72px;
+        padding: 8px 4%;
+        gap: 14px;
+    }
+
+    .site-mark {
+        gap: 6px;
+        font-size: 0.95rem;
+    }
+
+    .site-logo {
+        height: 38px;
+    }
+
+    .site-nav ul {
+        gap: 12px;
+    }
+
+    .site-nav .nav-link {
+        padding: 10px 0;
+        font-size: 0.72rem;
+    }
+
+    /* Hero box: smaller frame on phones */
+    .hero-panel {
+        margin: 24px 4% 0;
+        padding: 20px;
+    }
+
+    .background-video,
+    .hero-shade {
+        inset: 20px;
+        top: 20px;
+        left: 20px;
+        width: calc(100% - 40px);
+        height: calc(100% - 40px);
+    }
+
+    /* Photo on top, text underneath */
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        min-height: 0;
+    }
+
+    .hero-visual,
+    .hero-copy {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .hero-visual {
+        height: 300px;
+    }
+
+    .portrait {
+        border-radius: 8px 8px 0 0;
+    }
+
+    .hero-copy {
+        padding: 0 16px 24px;
+    }
+
+    .hero-copy h1 {
+        font-size: 2.6rem;
+    }
+
+    .hero-intro {
+        max-width: 320px;
+    }
+
+    .hero-button {
+        margin: 20px 4% 0;
+    }
+
+    .scroll-cue {
+        left: 7%;
+    }
+
+    /* Rest of the page */
+    .content-section {
+        width: 88%;
+        padding: 82px 0;
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-section .eyebrow {
+        grid-column: auto;
+    }
+
+    .showcase-section {
+        width: 88%;
+    }
+
+    .showcase-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: center;
+        gap: 28px;
+    }
+
+    .showcase-copy h2 {
+        font-size: 2.0rem;
+    }
+
+    .showcase-copy h2,
+    .showcase-subtitle {
+        text-align: left;
+    }
+
+    .content-section h2 {
+        font-size: 2.45rem;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .site-footer {
+        padding: 22px 6%;
+    }
+}
+
+/* Turn off smooth scrolling for people who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
