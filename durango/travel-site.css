@@ -1,0 +1,412 @@
+/*Author: Adria Posman 
+* Date: 10/22/2026
+*Project: Travel Site*/
+
+.Durango-Dark-Palette-1-hex { color: #528DD9; }
+.Durango-Dark-Palette-2-hex { color: #364559; }
+.Durango-Dark-Palette-3-hex { color: #555934; }
+.Durango-Dark-Palette-4-hex { color: #0D0800; }
+.Durango-Dark-Palette-5-hex { color: #40362E; }
+
+/* ===============Nav Bar==============*/
+nav {
+    width: 100%;    
+}
+
+nav ul {
+    flex: 1;
+    text-align: center;
+    line-height: 45px;
+    background-color: #40362E;
+    color: #528DD9;
+    font-size: 1.25rem;
+    white-space: nowrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;  
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    flex: 1;
+    text-align: center;
+    line-height: 45px;
+    background-color: #40362E;
+    color: #528DD9;
+    font-size: 1.25rem;
+    list-style: none;
+    width: 100%;
+    white-space: nowrap;
+}
+
+nav ul li a {
+    display: block;
+    text-decoration: none;
+    color: #528DD9;
+    font-weight: 500;
+}
+
+nav ul li.active, nav ul li.active a {
+    background-color: #555934;
+    color: #F2E8DC;  
+}
+
+nav ul li:hover {
+    background-color: #364559;
+    color: #2D3748;
+}
+
+/*========== Global Styles ==================*/
+body {
+    background-color: #2D3748;
+    color: #F2E8DC;
+    font-family: "Roboto", sans-serif;
+    margin: 0;
+}
+
+header {
+    width: 100%;
+    height: 450px;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    position: relative;
+    margin: 0;
+}
+main {
+    width: 80%;
+    max-width: 60%;
+    margin: 30px auto 40px auto; 
+    padding: 20px;
+    background-color: #F2E8DC;
+    color: #0D0800;
+    border-radius: 10px;
+    
+}
+main h2, .roboto-font {
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: "Roboto", sans-serif;
+    font-style: normal;
+    margin-top: 0;        
+    margin-bottom: 0.5rem; 
+}
+article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+article h3 {
+    text-align: center;
+    font-size: 1.25rem;
+    margin-top: 10px;
+    margin-bottom: 8px; 
+}
+article p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 12px;
+    max-width: 75ch;
+    text-align: center;
+}
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* =========Footer===========*/
+footer {
+    width: 100%;
+    background-color: #92814a; 
+    color: #F2E8DC;           
+    padding: 20px 0;
+    margin-top: 40px;
+    text-align: center;
+}
+footer p {
+    color: #F2E8DC;
+    font-size: 1rem;
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+footer a {
+    color: #2D3748;
+    text-decoration: none;
+    font-weight: 500;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+
+/*========== Home Page Styles ==========*/
+#homepg header { 
+    background-image: url("img/header.jpg"); 
+    background-position: center 30%;
+}
+/*========== All Shared Styles ============*/
+#homepg, #things, #plan, #contact {
+    width: 100%;
+}
+#homepg header h1, 
+#things header h1, 
+#plan header h1, 
+#contact header h1 {
+    position: absolute;
+    top: 20%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 0;
+    text-decoration: none;
+    text-shadow: 4px 8px 2px #364559
+}
+
+/* =======Subpage Plan Your Trip (#plan) ========*/
+#plan section.location-info {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+#plan section.location-info p {
+    text-align: center;
+    margin: 2px auto;
+    font-weight: 500;
+}
+
+#plan article {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+    width: 100%;
+    margin-top: 10px;
+    box-sizing: border-box;
+}
+
+#plan article .text-content {
+    flex: 1 1 50%;
+    text-align: left;
+    min-width: 0;
+}
+
+#plan article .text-content h3 {
+    text-align: left;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+#plan article .text-content p {
+    text-align: left;
+    width: 100%;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+#plan article img {
+    flex: 1 1 50%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    object-fit: cover;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+#plan header { 
+    background-image: url("img/plan_header.jpg"); 
+}
+#plan .intro-subheader {
+    text-align: center;
+    margin: 0 auto 20px auto;
+}
+/*===========Subpage Things To Do Styles (#things)========*/
+#things header { 
+    background-image: url("img/things_header.jpg");
+    background-position: center bottom 45%; 
+}
+/*===========Subpage Contact Us Styles (#contact)========*/
+#contact header { 
+    background-image: url("img/contact_header.jpg"); 
+    background-position: center center;
+}
+#contact form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    max-width: 100%;
+    margin: 20px auto 0 auto;
+}
+#contact main p {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+#contact input:focus, 
+#contact select:focus, 
+#contact textarea:focus {
+    outline: 2px solid #528DD9;
+}
+input, select, textarea, button { font: inherit; }
+#contact form label {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #0D0800;
+}
+#contact form input,
+#contact form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #364559;
+    border-radius: 5px;
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+#contact form textarea {
+    resize: vertical;
+}
+#contact form button {
+    background-color: #2D3748;
+    color: #F2E8DC;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-family: "Roboto", sans-serif;
+    border-radius: 5px;
+    cursor: pointer;
+    align-self: center;
+    corner-shape: round;
+    border-radius: 8px;
+    transition: corner-shape 0.3s ease;
+}
+#contact form button:hover {
+    background-color: #40362E;
+    corner-shape: scoop;
+}
+input, select, textarea, button { font: inherit; }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+}
+/* =========Image Gallery Styles=========*/
+.gallery { 
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.gallery article {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.gallery article h3 {
+    text-align: center;
+    font-size: 1.25rem;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    min-height: 2.8rem; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery article img {
+    width: 100%;
+    height: 250px; 
+    object-fit: cover; 
+    display: block;
+    border-radius: 8px;
+}
+
+.gallery article p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/*=========== Typography================ */
+h1.estonia-font {
+    font-family: "Estonia", cursive;
+    font-weight: 200;
+    font-style: normal;
+    font-size: 10.0rem;
+    color: #fafafa;
+    margin: 0;
+}
+
+.estonia-font {
+    font-family: "Estonia", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.roboto-font {
+    font-family: "Roboto", sans-serif;
+    font-style: normal;
+}
+@media (min-width: 900px) {
+    .gallery {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        height: 250px;
+    }
+
+    h1.estonia-font {
+        font-size: 4.0rem;
+    }
+
+    #homepg header h1 {
+        top: 15%;
+    }
+
+    #plan article {
+        flex-direction: column;
+        text-align: justify;
+    }
+
+    #plan article img {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #plan article .text-content h3 {
+        text-align: center;
+    }
+#plan article .text-content p {
+        text-align: justify;
+    }
+    #contact header h1 {
+        top: 15%;
+    }
+}
+@media (min-width: 700px) {
+    nav ul {
+        flex-direction: row;
+    }
+
+    nav ul li {
+        width: 25%;
+    }
+}

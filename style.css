@@ -19,6 +19,7 @@ body {
     background: linear-gradient(180deg, #0B1530 0%, #0B1530 52%, #0F3D4A 100%);
     color: #EEF1F8;
     font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    font-size: 1.0rem;
 }
 
 /*
@@ -42,6 +43,7 @@ h1, h2, h3 {
     line-height: 1.15;
     font-weight: 600;
 }
+
 p {
     margin: 0 0 16px;
     text-align: justify;
@@ -161,7 +163,7 @@ section {
     width: calc(100% - 80px);
     height: calc(100% - 80px);
     object-fit: cover;
-    object-position: center 65%;
+    
 }
 
 .hero-shade {
@@ -174,9 +176,9 @@ section {
 }
 
 /* The subtitle starts a little after the name */
-.eyebrow.hero-slide.hero-intro {
-    animation-delay: 0.3s;
-}
+.eyebrow.hero-slide    { animation-delay: 0.3s; }
+.hero-intro.hero-slide { animation-delay: 0.6s; }
+
 /* Arrange the portrait on the left and introduction on the right. */
 .hero-content {
     position: relative;
@@ -222,13 +224,14 @@ section {
 .hero-intro,
 .section-copy,
 .section-note,
+.about-copy p,
 .project-item p {
     color: #A9B4CC;
     line-height: 1.7;
 }
 
 .hero-intro {
-    margin-left: auto;    /* pushes the short intro line to the right edge too */
+    
     max-width: 370px;
     margin: 22px 0 28px;
     font-size: 1.08rem;
@@ -336,20 +339,12 @@ section {
     line-height: 1.12;
 }
 
-.about-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 48px;
+.about-section h2 {
+    margin-bottom: 24px;          /* space between heading and paragraphs */
 }
 
 .about-section .eyebrow {
     grid-column: 1 / -1; /*grid column span across all columns*/
-}
-
-@media (min-width: 900px) {
-    .about-section {
-        grid-template-columns: 0.8fr 1.2fr;
-    }
 }
 
 .about-copy p,
@@ -357,17 +352,23 @@ section {
     text-align: justify;
 }
 
+about-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
 .about-biography {
     grid-column: 1 / -1;
     justify-self: center;
     width: 60%;
-    margin-top: 30px;
+    margin-top: 50px;
     padding: 32px;
     border: 1px solid rgba(238, 241, 248, 0.18);
     border-radius: 12px;
     background: #111C3A;
     max-width: 80%;
-    align-items: center;
+    
 }
 
 .about-biography .eyebrow {
@@ -402,7 +403,10 @@ section {
     border-radius: 12px;
     cursor: pointer;
 }
-
+.showcase-image:hover {
+    transform: scale(1.02);
+    transition: transform 250ms ease;
+}
 .showcase-image:focus-visible,
 .project-item img:focus-visible {
     outline: 2px solid #F5D76E;
@@ -418,7 +422,7 @@ section {
 }
 
 .showcase-copy {
-    position: right 0;
+   
     grid-column: 2;
     grid-row: 1;
     max-width: 60rem;
@@ -444,24 +448,19 @@ section {
     text-align: right;
 }
 
-@media (min-width: 760px) {
-    .showcase-subtitle {
-        transform: translateY(-4px);
-    }
-}
+
 
 .showcase-detail {
     margin-bottom: 10px;
     color: #A9B4CC;
-    align-items: right;
+   
 }
 
 .showcase-copy {
     position: right 0;
-    text-align: right;
+    
 }
 p.showcase-intent {  
-    
     max-width: 40rem;        /* same width as the column above */
     margin: 0 0 10px auto;   /* auto pushes it to the right; 10px matches .showcase-detail */
     color: #A9B4CC;
@@ -540,7 +539,7 @@ p.showcase-intent {
 }
 
 .showcase-dialog-layout > h2 {
-    margin: 0 0 18px;
+    margin: 0 0 20px;
     color: #EEF1F8;
     font-size: 2.3rem;
 }
@@ -587,13 +586,16 @@ p.showcase-intent {
     min-height: 0;
     max-height: calc(100vh - 280px);
     overflow-y: auto;
-    padding-right: 8px;
+    
 }
 
 .showcase-dialog-copy p {
     color: #A9B4CC;
     text-align: justify;
+    text-align-last: right; /*short last line bumped to the right*/
+    
 }
+
 
 .showcase-website-button {
     display: block;
@@ -606,15 +608,24 @@ p.showcase-intent {
     border-radius: 4px;
     background: #F5D76E;
     color: #0B1530;
-    font: inherit;
     font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
 }
 
-.showcase-website-button:disabled {
-    border-color: #A9B4CC;
-    background: rgba(169, 180, 204, 0.16);
-    color: #A9B4CC;
-    cursor: not-allowed;
+.showcase-website-button:hover {
+    background: transparent;
+    color: #F5D76E;
+}
+
+.showcase-website-button:focus-visible {
+    outline: 2px solid #EEF1F8;
+    outline-offset: 3px;
+}
+
+/* Keeps the button hidden for projects without a live site. */
+.showcase-website-button[hidden] {
+    display: none;
 }
 
 .showcase-dialog-close-form {
@@ -637,7 +648,231 @@ p.showcase-intent {
     cursor: pointer;
 }
 
-@media (max-width: 760px) {
+
+
+.section-copy {
+    max-width: 100%;
+    margin: 8px 0 0;
+}
+
+.section-heading {
+    display: block;          /* stacks the heading above the paragraph */
+    margin-bottom: 34px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-note {
+    max-width: none;         /* full width */
+    text-align: justify;
+    
+}
+p.section-note {
+    max-width: none;
+    margin: 0 0 16px;   
+}
+.section-heading h2 {
+    margin-bottom: 24px;
+}
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+.project-item img {
+    display: block;
+    width: 100%;              /* every image fills its column */
+    aspect-ratio: 1 / 1;      /* every box is the same square shape */
+    object-fit: cover;        /* fills the box, trimming the edges if needed */
+    border: 1px solid rgba(238, 241, 248, 0.18);
+    border-radius: 12px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: transform 250ms ease;
+}
+/* Small yellow cue that invites a click (also visible on phones). */
+.project-item .project-cue {
+    margin-top: 8px;
+    color: #F5D76E;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.project-item:hover img {
+    transform: scale(1.03);
+}
+
+.project-item:hover h3 {
+    color: #F5D76E;
+}
+/* Project Oasis is a tall website screenshot, so show the top of the page
+   (the banner and title) instead of the middle.
+   [src*="project-oasis"] targets any image whose file name contains "project-oasis". */
+.project-item img[src*="self-portrait"] {
+    object-fit: contain;
+    background: #0B1530;
+}
+.project-item img[src*="binary-brushstrokes"] {
+    object-position: right;
+}
+.project-item h3 {
+    margin: 16px 0 4px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.project-item p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+.contact-section {
+    padding-bottom: 120px;
+}
+
+.contact-section .section-copy {
+    margin-top: 20px;
+}
+
+/* ---------- Contact form + resume ---------- */
+/* Two equal columns: form and links on the left, resume on the right. */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.contact-left h2 {
+    margin-bottom: 20px;
+}
+
+/* Stack each label above its box. */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.contact-form label {
+    color: #A9B4CC;
+    font-size: 0.85rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    margin-bottom: 10px;
+    padding: 12px;
+    border: 1px solid #2B3858;
+    border-radius: 4px;
+    background: #111C3A;
+    color: #EEF1F8;
+    font: inherit;
+}
+
+/* Yellow outline on the box the visitor is typing in. */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid #F5D76E;
+}
+
+/* Yellow buttons that turn see-through on hover, like the showcase buttons. */
+.contact-form button,
+.resume-download {
+    display: inline-block;
+    padding: 12px 18px;
+    border: 1px solid #F5D76E;
+    border-radius: 4px;
+    background: #F5D76E;
+    color: #0B1530;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.contact-form button:hover,
+.resume-download:hover {
+    background: transparent;
+    color: #F5D76E;
+}
+
+.contact-email {
+    margin-top: 28px;
+    color: #A9B4CC;
+}
+
+.contact-email a {
+    color: #F5D76E;
+}
+
+/* Social links sit in a row as outlined buttons. */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.social-links a {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid #2B3858;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    border-color: #F5D76E;
+    color: #F5D76E;
+}
+
+/* Resume column: image on top, download button underneath. */
+.contact-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.resume-preview {
+    display: block;
+    width: 100%;
+    border: 1px solid rgba(238, 241, 248, 0.18);
+    border-radius: 12px;
+    transition: transform 250ms ease;
+}
+
+/* The image grows a little on hover to show it can be clicked. */
+.resume-preview-link:hover .resume-preview {
+    transform: scale(1.02);
+}
+
+/* Keep the footer simple and aligned with the page content. */
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 7%;
+    border-top: 1px solid rgba(238, 241, 248, 0.18);
+    color: #A9B4CC;
+    font-size: 0.8rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer a {
+    color: #F5D76E;
+    text-decoration: none;
+
+}@media (max-width: 760px) {
     .showcase-dialog {
         overflow-y: auto;
     }
@@ -658,78 +893,10 @@ p.showcase-intent {
     }
     
 }
-
-.section-copy {
-    max-width: 100%;
-    margin: 8px 0 0;
-}
-
-.section-heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    margin-bottom: 34px;
-}
-
-.section-heading .eyebrow {
-    margin-bottom: 12px;
-}
-
-.section-note {
-    margin: 0 0 7px;
-}
-
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 26px;
-}
-
-.project-item img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border: 1px solid rgba(238, 241, 248, 0.18);
-    object-fit: cover;
-    cursor: pointer;
-}
-
-.project-item h3 {
-    margin: 16px 0 4px;
-    font-size: 1.05rem;
-    font-weight: 500;
-}
-
-.project-item p {
-    margin: 0;
-    font-size: 0.85rem;
-}
-
-.contact-section {
-    padding-bottom: 120px;
-}
-
-.contact-section .section-copy {
-    margin-top: 20px;
-}
-
-/* Keep the footer simple and aligned with the page content. */
-.site-footer {
-    display: flex;
-    justify-content: space-between;
-    padding: 24px 7%;
-    border-top: 1px solid rgba(238, 241, 248, 0.18);
-    color: #A9B4CC;
-    font-size: 0.8rem;
-}
-
-.site-footer p {
-    margin: 0;
-}
-
-.site-footer a {
-    color: #F5D76E;
-    text-decoration: none;
+@media (min-width: 760px) {
+    .showcase-subtitle {
+        transform: translateY(-4px);
+    }
 }
 /* accessibility: highlight the link when tabbing through the page */
 @media (prefers-reduced-motion: reduce) {
@@ -767,9 +934,7 @@ p.showcase-intent {
         padding: 12px 4%;
         
     }
-.site-nav a {
-        
-    }
+
     .site-mark {
         gap: 6px;
         font-size: 0.95rem;
@@ -852,22 +1017,17 @@ p.showcase-intent {
 
     /* Rest of the page */
     .content-section {
-        width: 88%;
+        width: auto;
+        margin: 0 6%;
         padding: 82px 0;
     }
 
-    .about-section {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
+
 
     .about-section .eyebrow {
         grid-column: auto;
     }
 
-    .showcase-section {
-        width: 88%;
-    }
 
     .showcase-layout {
         display: grid;
@@ -918,16 +1078,7 @@ p.showcase-intent {
         gap: 18px;
         
     }
-    .showcase-dialog-concept {
-       height: auto;
-       max-height: none;
-       overflow: visible;
-    }
-      .showcase-dialog-interaction {
-       height: auto;
-       max-height: none;
-       overflow: visible;
-    }
+
     .showcase-dialog-image {
         height: auto;
         max-height: 34vh;
@@ -947,15 +1098,17 @@ p.showcase-intent {
         font-size: 2.45rem;
     }
 
-    .section-heading {
-        align-items: start;
-        flex-direction: column;
-        gap: 10px;
-    }
+    
 
     .project-grid {
         grid-template-columns: 1fr;
         gap: 32px;
+    }
+
+    /* On phones the resume moves below the contact form. */
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 48px;
     }
 
     .site-footer {

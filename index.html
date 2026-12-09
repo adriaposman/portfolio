@@ -14,7 +14,7 @@
         <!-- This navigation stays at the top and highlights the current section. -->
    <nav class="site-nav" aria-label="Main navigation">
     <a class="site-mark" href="#home">
-        <img src="images/logo.svg" alt="Logo">
+        <img class="site-logo" src="images/logo.svg" alt="Logo">
         <span>Adria Posman</span>
     </a>
     <ul class="nav-links">
@@ -36,7 +36,7 @@
                 <div class="hero-copy">
                     <h1 class="hero-slide">Adria Posman</h1>
                     <p class="eyebrow hero-slide">WEBSITE DEVELOPMENT · DATABASE DEVELOPMENT · GRAPHIC DESIGN</p>
-                    <p class="hero-intro hero-slide">Curious by nature. Creative by design.</p>
+                    <p class="hero-intro hfero-slide">Curious by nature. Creative by design.</p>
                 </div>
                 <div class="hero-visual">
                     <img class="portrait" src="images/adria-portrait-800.jpg" alt="Portrait of Adria Posman">
@@ -78,7 +78,9 @@
                                     <h3 id="showcase-dialog-interaction-title">Interaction &amp; Build</h3>
                                     <p id="showcase-dialog-interaction">Visitors move between four pages, including Plan Your Trip and Things to Do, using the navigation bar at the top. Each highlight pairs a photo with a short heading and description inside a light content card over a dark background, and the footer gives a way to get in touch.</p>
                         </div>
-                                <button class="showcase-website-button" id="showcase-website-button" type="button" disabled>Open website (coming soon)</button>
+                                <a class="showcase-website-button" id="showcase-website-button"
+                                href="https://aposman.csc.flcc.cloud/csc162/projects/project%202/index.html"
+                                target="_blank">Open website</a>
                     </div>
                 </div>
             </div>
@@ -88,32 +90,33 @@
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">SELECTED PROJECTS</p>
-                    <h2>Work</h2>
+                    <h2>Selected Work</h2>
                 </div>
-                <p class="section-note">A few things made with care.</p>
+                <p class="section-note">Every piece I make begins with a story that needs telling. An intentional design gives it a shape, and I turn it into something tangible, whether it's a website, a painting or a drawing.
+                <br><br>This portfolio brings together both sides of me as designer and developer. My strongest medium is the web, where design and code come together to tell a complete story. You'll also find digital art like Unbridled Dreams and Binary Brushstrokes, along with graphite studies and paintings. Whatever the project, I work with patience and care, always keeping the person behind the story in mind.</p>
             </div>
-            <div class="project-grid">
-                <article class="project-item">
-                    <img src="images/new-media-fan-page-600.jpg" alt="Artwork for a new media fan page project" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
-                    <h3>New Media Fan Page</h3>
-                    <p>Web design · Visual storytelling</p>
-                </article>
-                <article class="project-item">
-                    <img src="images/spatial-walking-path-600.jpg" alt="Spatial walking path project artwork" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
-                    <h3>Spatial Walking Path</h3>
-                    <p>Experience design · Research</p>
-                </article>
-                <article class="project-item">
-                    <img src="images/project-oasis-600.jpg" alt="Project Oasis artwork" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
-                    <h3>Project Oasis</h3>
-                    <p>Digital concept · Graphic design</p>
-                </article>
-            </div>
+        <div class="project-grid">
+            <article class="project-item">
+                <img src="images/binary-brushstrokes-balanced-1280.jpg" alt="Self portrait with Starry Night and web design background" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
+                <h3 class="project-cue">Photoshop Artwork</h3>
+                <p>Web design · Visual storytelling</p>
+            </article>
+            <article class="project-item">
+                <img src="images/project-oasis-square-450.jpg" alt="Project Oasis artwork" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
+                <h3 class="project-cue">Project Oasis</h3>
+                <p>Digital concept · Web Modality</p>
+            </article>
+            <article class="project-item">
+                <img src="images/unbridled-dreams-600.jpg" alt="Unbridled Dreams artwork rider on a horse jumping over the moon" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
+                <h3 class="project-cue">Unbridled Dreams</h3>
+                <p>Digital concept · Adobe Illustrator</p>
+            </article>
+        </div>
         </section>
         <!-- A short introduction section. -->
         <section class="content-section about-section" id="about">
             <p class="eyebrow">A LITTLE ABOUT ME</p>
-            <h2>Curious by Nature.<br>Clear by design.</h2>
+            <h2>Curious by Nature.<br>Creative by design.</h2>
             <div class="about-copy">
                 <p>Before design and website development, I worked in databases and information systems, learning how data is structured, stored and connected. Caregiving taught me how much the small details matter, and that behind every person is their own story. Today I bring both sides together, from building the database to designing the screen a person actually sees.</p>
                 <p>I’m drawn to projects where creativity and logic meet. Design lets me express ideas, and code lets me bring them to life. When I’m not working, I’m spending time with my family or exploring the outdoors.</p>
@@ -129,6 +132,59 @@
             <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
             <h2>Let's make<br>something matter.</h2>
             <p class="section-copy">I'm open to thoughtful collaborations across web, data, and design.</p>
+        </section>
+        <!-- Contact area: form and links on the left, resume on the right. -->
+        <section class="content-section contact-form-section">
+            <div class="contact-layout">
+
+                <!-- LEFT SIDE: message form, email link, and social media links. -->
+                <div class="contact-left">
+                    <h2>Let's Connect</h2>
+                    <p>Whether you have a role to fill, a project to discuss, or an idea you want to explore, I'd love to hear from you. I am open to full-time, freelance, and creative opportunities.</p>
+
+                    <!-- action="mailto:..." opens the visitor's email app with the message filled in.
+                         enctype="text/plain" keeps the message readable instead of coded text. -->
+                    <form class="contact-form" action="mailto:adriaposman@gmail.com" method="post" enctype="text/plain">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+
+                        <button type="submit">Send Message</button>
+                    </form>
+
+                    <!-- A plain email link for visitors who prefer their own email app. -->
+                    <p class="contact-email">
+                        Or email me directly:
+                        <a href="mailto:adriaposman@gmail.com">adriaposman@gmail.com</a>
+                    </p>
+
+                    <!-- Social media links. target="_blank" opens each one in a new tab. -->
+                    <ul class="social-links">
+                        <li><a href="https://www.linkedin.com/in/adriaposman" target="_blank">LinkedIn</a></li>
+                        <!-- TO DO: replace the # with your YouTube channel URL. -->
+                        <li><a href="#" target="_blank">YouTube</a></li>
+                        <!-- TO DO: replace the # with your Facebook page URL. -->
+                        <li><a href="#" target="_blank">Facebook</a></li>
+                    </ul>
+                </div>
+
+                <!-- RIGHT SIDE: resume preview and download button. -->
+                <div class="contact-right">
+                    <p class="eyebrow">MY RESUME</p>
+                    <!-- Clicking the image opens the full PDF in a new tab. -->
+                    <a class="resume-preview-link" href="resume/Adria-Posman-Resume.pdf" target="_blank">
+                        <img class="resume-preview" src="images/resume-preview.jpg" alt="Preview of Adria Posman's resume. Click to open the full PDF.">
+                    </a>
+                    <!-- The download attribute saves the PDF instead of opening it. -->
+                    <a class="resume-download" href="resume/Adria-Posman-Resume.pdf" download>Download Resume (PDF)</a>
+                </div>
+
+            </div>
         </section>
     </main>
 
@@ -197,10 +253,17 @@
         }
 
         showcaseDetailsButton.addEventListener("click", () => openProjectDetails(showcasePreview));
-
         const mainContent = document.querySelector("main");
+
         mainContent.addEventListener("click", event => {
             if (!(event.target instanceof Element)) {
+                return;
+            }
+
+            // Clicking a project title opens the overlay for that project's image.
+            const title = event.target.closest(".project-item h3");
+            if (title) {
+                openProjectDetails(title.closest(".project-item").querySelector("img"));
                 return;
             }
 
@@ -209,7 +272,6 @@
                 openProjectDetails(image);
             }
         });
-
         mainContent.addEventListener("keydown", event => {
             if (!(event.target instanceof Element) || (event.key !== "Enter" && event.key !== " ")) {
                 return;
