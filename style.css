@@ -392,7 +392,7 @@ about-copy {
 
 .showcase-layout {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: 1.6fr 1fr;
     align-items: start;
     gap: 40px;
 }
@@ -674,8 +674,7 @@ p.showcase-intent {
 
 /* Two columns: image a little wider than the text. */
 .showcase-dialog.has-project-text .showcase-dialog-content {
-    grid-template-columns: 5fr 4fr;
-    gap: 40px;
+    grid-template-columns: 3fr 1fr;   /* image gets 75% of the width */
 }
 
 /* Image: height auto keeps its real shape, so the 12px border
@@ -1280,7 +1279,11 @@ body.light-mode .resume-download:hover {
     background: #0B1530;
     color: #F5D76E;
 }
-
+body.light-mode .project-item:hover .project-cue {
+    color: #0B1530;
+    text-decoration: none;
+    
+}
 @media (max-width: 760px) {
     .showcase-dialog {
         overflow-y: auto;
