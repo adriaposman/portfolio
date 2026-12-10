@@ -1,3 +1,5 @@
+/* Author: Adria Posman */
+/* Date: 12/11/26 */
 /* =========================================================
    Adria Posman – Portfolio stylesheet
 
@@ -447,9 +449,10 @@ about-copy {
     margin-bottom: 20px;
     color: #F5D76E;
     font-size: 2rem;
+    font-weight: 600;      /* bold, like a heading */
+    line-height: 1.15;     /* same spacing headings use */
     text-align: right;
 }
-
 
 
 .showcase-detail {
