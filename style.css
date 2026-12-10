@@ -1069,6 +1069,7 @@ p.section-note {
     padding: 40px 7% 24px;
     border-top: 1px solid rgba(238, 241, 248, 0.18);
     color: #A9B4CC;
+    background-color: rgb(17, 28, 58);
 }
 
 /* Title and LinkedIn on the left, page links on the right */
@@ -1417,7 +1418,7 @@ body.light-mode .site-footer a {
     .site-nav {
         padding: 12px 4%;
     }
-    
+
     .site-nav ul {
         flex-direction: column;
         align-items: center;
