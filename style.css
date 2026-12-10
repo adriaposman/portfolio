@@ -1582,6 +1582,11 @@ body.light-mode .site-footer a {
         gap: 32px;
     }
 
+    .about-biography {
+    width: 100%;
+    max-width: none;
+    padding: 24px;
+    }
     /* On phones the resume moves below the contact form. */
     /* On phones: form, its button, then resume, its button, then links. */
     .contact-layout {
@@ -1600,7 +1605,7 @@ body.light-mode .site-footer a {
     .site-footer {
         padding: 22px 6%;
     }
-        .contrast-toggle {
+    .contrast-toggle {
         position: absolute;   /* stays at the top of the page and scrolls away with the nav */
         top: 16px;
         right: 8px;
