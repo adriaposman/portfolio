@@ -807,8 +807,9 @@ p.section-note {
     transform: scale(1.03);
 }
 
-.project-item:hover h3 {
-    color: #F5D76E;
+.project-item:hover .project-cue {
+    color: #EEF1F8;
+    text-decoration: none;
 }
 /* Project Oasis is a tall website screenshot, so show the top of the page
    (the banner and title) instead of the middle.
