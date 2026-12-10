@@ -215,6 +215,7 @@ section {
     font-weight: 500;
     line-height: 1;
     letter-spacing: 0.1em;
+    text-shadow: 10px 8px 7px #0B1530;
 }
 .hero-copy p {
     text-align: center;
@@ -518,7 +519,7 @@ p.showcase-intent {
 }
 
 .showcase-dialog {
-    position: relative;
+    
     width: min(1800px, calc(100vw - 48px));
     max-width: none;
     max-height: calc(100vh - 32px);
