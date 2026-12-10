@@ -78,7 +78,7 @@ section {
     justify-content: space-between;
     width: 100%;
     min-height: 76px;
-    padding: 10px 7%;
+    padding: 10px 150px 10px 7%;   /* top, right, bottom, left: room on the right for the Light button */
     background: rgba(11, 21, 48, 0.96);
     border-bottom: 1px solid rgba(238, 241, 248, 0.18);
 }
@@ -158,7 +158,7 @@ section {
 
 .background-video {
     z-index: 0;
-    object-position: center 30%;    /* shows the center of the video (the mountains) */
+    object-position: center 90%;    /* shows the center of the video (the mountains) */
     opacity: 0.95;
     width: calc(100% - 80px);
     height: calc(100% - 80px);
@@ -221,7 +221,7 @@ section {
     margin-right: auto;
 }
 
-.hero-intro,
+
 .section-copy,
 .section-note,
 .about-copy p,
@@ -648,8 +648,106 @@ p.showcase-intent {
     cursor: pointer;
 }
 
+/* The text box is hidden unless a project fills it. */
+.project-dialog-text {
+    display: none;
+}
 
+/* Hide the Durango parts: top title, Concept text and website button. */
+.showcase-dialog.has-project-text .showcase-dialog-layout > h2,
+.showcase-dialog.has-project-text .showcase-dialog-section-title,
+.showcase-dialog.has-project-text .showcase-dialog-copy,
+.showcase-dialog.has-project-text .showcase-website-button {
+    display: none;
+}
 
+/* Room at the top for the round close button, and scroll if needed. */
+.showcase-dialog.has-project-text {
+    padding-top: 64px;
+    overflow-y: auto;
+}
+
+/* Two columns: image a little wider than the text. */
+.showcase-dialog.has-project-text .showcase-dialog-content {
+    grid-template-columns: 5fr 4fr;
+    gap: 40px;
+}
+
+/* Image: height auto keeps its real shape, so the 12px border
+   wraps the picture itself and leaves no empty space around it. */
+.showcase-dialog.has-project-text .showcase-dialog-image {
+    height: auto;
+    max-height: none;
+}
+
+/*/* Text column: flows normally beside the image, no inner scroll box. */
+.showcase-dialog.has-project-text .project-dialog-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 10px;   /* space between the text and the right edge */
+}
+
+/* Keep the image its real shape at the top of its column.
+   Without this, the grid stretches the image to match tall text. */
+.showcase-dialog.has-project-text .showcase-dialog-image {
+    align-self: start;
+}
+
+/* Hide the modal's scrollbar but still let it scroll
+   when the text is taller than the window.
+   scrollbar-width: none works in Chrome, Edge and Firefox.
+   ::-webkit-scrollbar is a special selector for Safari's scrollbar.
+   Simpler version: leave these two rules out and the scrollbar
+   will only show when the text doesn't fit. */
+.showcase-dialog.has-project-text {
+    scrollbar-width: none;
+}
+
+.showcase-dialog.has-project-text::-webkit-scrollbar {
+    display: none;
+}
+/* Text colors and sizes */
+.overlay-label {                  /* small gold label */
+    margin: 0 0 14px;
+    color: #F5D76E;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.overlay-title {                  /* white title */
+    margin: 0 0 14px;
+    color: #EEF1F8;
+    font-size: 2.3rem;
+}
+
+.overlay-main {                   /* white main paragraph */
+    margin: 0 0 14px;
+    color: #EEF1F8;
+    line-height: 1.7;
+}
+
+.overlay-detail {                 /* grey paragraphs */
+    margin: 0;
+    color: #A9B4CC;
+    line-height: 1.7;
+}
+
+.overlay-detail strong {          /* "Tools:" and "Context:" in white */
+    color: #EEF1F8;
+}
+
+.overlay-link {
+    display: inline-block;   /* lets margin-top work on a link */
+    margin-top: 30px;
+    color: #F5D76E;
+    font-weight: 700;
+}
+
+.overlay-link:hover {
+    color: #EEF1F8;
+}
 .section-copy {
     max-width: 100%;
     margin: 8px 0 0;
@@ -694,7 +792,7 @@ p.section-note {
 }
 /* Small yellow cue that invites a click (also visible on phones). */
 .project-item .project-cue {
-    margin-top: 8px;
+    margin-top: 15px;
     color: #F5D76E;
     font-size: 0.85rem;
     font-weight: 600;
@@ -737,24 +835,58 @@ p.section-note {
 }
 
 /* ---------- Contact form + resume ---------- */
-/* Two equal columns: form and links on the left, resume on the right. */
-.contact-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: start;
+/* Heading and intro run across the full width. */
+.contact-intro {
+    margin-bottom: 32px;
 }
 
-.contact-left h2 {
+.contact-intro h2 {
     margin-bottom: 20px;
 }
 
-/* Stack each label above its box. */
+/* Grid: the form and resume share row 1 (same top and bottom),
+   the buttons share row 2, and the email and social links sit in row 3. */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "form   resume"
+        "send   download"
+        "links  .";
+    column-gap: 60px;
+    row-gap: 16px;
+    align-items: stretch;
+}
+/* Center the Contact section's content in a 1000px column.
+   Everything inside shares one left edge, and the whole group
+   sits in the middle of the page.
+   The > sign means "a direct child of", so
+   .contact-section > .eyebrow is the eyebrow placed directly
+   inside the contact section, not one nested deeper.
+   margin-left: auto and margin-right: auto split the leftover
+   space evenly on both sides, which centers the box. */
+.contact-section > .eyebrow,
+.contact-section > .contact-intro,
+.contact-section > .contact-details,
+.contact-section > .contact-layout {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.contact-form        { grid-area: form; }
+.resume-preview-link { grid-area: resume; }
+.contact-send        { grid-area: send; }
+.contact-download    { grid-area: download; }
+.contact-links       { grid-area: links; }
+
+/* Bordered form panel; labels stack above their boxes. */
 .contact-form {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 28px;
+    padding: 28px;
+    border: 1px solid rgba(238, 241, 248, 0.18);
+    border-radius: 12px;
 }
 
 .contact-form label {
@@ -766,11 +898,18 @@ p.section-note {
 .contact-form textarea {
     margin-bottom: 10px;
     padding: 12px;
-    border: 1px solid #2B3858;
+    border: 1px solid #A9B4CC;
     border-radius: 4px;
-    background: #111C3A;
+    background: #eef1f814;
     color: #EEF1F8;
     font: inherit;
+}
+
+/* The message box grows so the form ends level with the resume image. */
+.contact-form textarea {
+    flex: 1;
+    min-height: 100px;
+    resize: vertical;
 }
 
 /* Yellow outline on the box the visitor is typing in. */
@@ -779,10 +918,40 @@ p.section-note {
     outline: 2px solid #F5D76E;
 }
 
+/* The resume image fills its grid cell, so its top and bottom match the form. */
+.resume-preview-link {
+    display: block;
+}
+
+.resume-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(238, 241, 248, 0.18);
+    border-radius: 12px;
+    transition: transform 250ms ease;
+}
+
+/* The image grows a little on hover to show it can be clicked. */
+.resume-preview-link:hover .resume-preview {
+    transform: scale(1.02);
+}
+
+/* Both buttons sit at the right edge of their column. */
+.contact-send,
+.contact-download {
+    display: flex;
+    justify-content: flex-end;
+}
+
 /* Yellow buttons that turn see-through on hover, like the showcase buttons. */
-.contact-form button,
+.contact-send button,
 .resume-download {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 214px;
+    min-height: 46px;
     padding: 12px 18px;
     border: 1px solid #F5D76E;
     border-radius: 4px;
@@ -790,20 +959,21 @@ p.section-note {
     color: #0B1530;
     font: inherit;
     font-weight: 700;
+    line-height: 1.2;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
     transition: background-color 180ms ease, color 180ms ease;
 }
 
-.contact-form button:hover,
+.contact-send button:hover,
 .resume-download:hover {
     background: transparent;
     color: #F5D76E;
 }
 
 .contact-email {
-    margin-top: 28px;
+    margin-top: 12px;
     color: #A9B4CC;
 }
 
@@ -833,27 +1003,62 @@ p.section-note {
     border-color: #F5D76E;
     color: #F5D76E;
 }
+/* ---------- Contact details ----------
+   No padding or max-width of its own, so it uses the same 7% side
+   margins as every other .content-section (hero, work, about).
+   Same two columns and 60px gap as .contact-layout below, so Email
+   lines up with the form and LinkedIn lines up with the resume. */
+.contact-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 60px;
+    row-gap: 16px;
+    margin: 0 0 40px;
+    padding: 0;
+    border-bottom: none;   /* in case it is still a <section> in the HTML */
+}
 
-/* Resume column: image on top, download button underneath. */
-.contact-right {
+/* Title across both columns.
+   grid-column: 1 / -1 means "from the first column line to the last",
+   so the title spans the full width above Email and LinkedIn. */
+.contact-details__label {
+    grid-column: 1 / -1;
+    margin: 0 0 4px;
+    color: #F5D76E;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+/* Each item: heading with its link right underneath */
+.contact-details__item {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 6px;
 }
 
-.resume-preview {
-    display: block;
-    width: 100%;
-    border: 1px solid rgba(238, 241, 248, 0.18);
-    border-radius: 12px;
-    transition: transform 250ms ease;
+.contact-details__heading {
+    margin: 0;
+    color: #EEF1F8;
+    font-size: 1.25rem;
+    font-weight: 600;
 }
 
-/* The image grows a little on hover to show it can be clicked. */
-.resume-preview-link:hover .resume-preview {
-    transform: scale(1.02);
+.contact-details__link {
+    color: #F5D76E;
+    font-size: 1.05rem;
+    text-decoration: none;
 }
 
+.contact-details__link:hover {
+    color: #EEF1F8;
+}
+
+
+.social-links__item {
+  color: #EEF1F8;
+  text-decoration: none;
+}
+.social-links__item:hover { color: #F5D76E; }
 /* Keep the footer simple and aligned with the page content. */
 .site-footer {
     display: flex;
@@ -871,8 +1076,205 @@ p.section-note {
 .site-footer a {
     color: #F5D76E;
     text-decoration: none;
+}
+/* ---------- Back to top button ----------
+   position: fixed pins it to the browser window, so it stays
+   in the bottom-right corner while the page scrolls. */
+.back-to-top {
+    position: fixed;
+    right: 8px;
+    bottom: 24px;
+    z-index: 20;          /* sits above the page content */
+    min-width: 110px;   /* same width so the stacked buttons line up */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;     /* big enough to tap on a phone */
+    padding: 0 18px;
+    border: 1px solid #F5D76E;
+    border-radius: 999px; /* fully rounded ends */
+    background: #F5D76E;
+    color: #0B1530;
+    font-weight: 700;
+    text-decoration: none;
+    opacity: 0;               /* invisible */
+    pointer-events: none;     /* can't be clicked while hidden */
+    transition: background-color 180ms ease, color 180ms ease, opacity 200ms ease;
+}
+/* Hidden at the top of the page.
+   JavaScript adds "is-visible" once the visitor scrolls down. */
 
-}@media (max-width: 760px) {
+.back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+.back-to-top:hover {
+    background: #0B1530;
+    color: #F5D76E;
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid #EEF1F8;
+    outline-offset: 3px;
+}
+/* ---------- Light mode button ----------
+   Same size as the Top button, stacked just above it. */
+.contrast-toggle {
+    position: fixed;       /* pinned to the window */
+    top: 16px;             /* centered in the nav bar */
+    right: 8px;           /* same column as the Top button */
+    z-index: 11;           /* sits above the nav */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;      /* same as .back-to-top */
+    padding: 0 18px;       /* same as .back-to-top */
+    border: 1px solid #F5D76E;
+    border-radius: 999px;
+    background: #0B1530;
+    color: #F5D76E;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contrast-toggle:hover {
+    background: #F5D76E;
+    color: #0B1530;
+}
+
+.contrast-toggle:focus-visible {
+    outline: 2px solid #EEF1F8;
+    outline-offset: 3px;
+}
+/* ---------- Light mode ---------->
+   These rules only apply when <body> has the class "light-mode".
+   "body.light-mode .site-nav" means "the .site-nav inside a body
+   that has the light-mode class".
+   Yellow text is too faint on white, so yellow text turns dark gold
+   and yellow links turn dark blue with an underline. */
+
+/* White backgrounds */
+body.light-mode,
+body.light-mode .site-header,
+body.light-mode .site-nav,
+body.light-mode .showcase-dialog {
+    background: #E9ECF1;
+}
+
+/* Light grey box so the biography still stands out */
+body.light-mode .about-biography {
+    background: #F2F4F8;
+}
+
+/* Main text and headings: dark blue */
+body.light-mode,
+body.light-mode .site-mark,
+body.light-mode .showcase-copy h2,
+body.light-mode .showcase-dialog-layout > h2,
+body.light-mode .overlay-title,
+body.light-mode .overlay-main,
+body.light-mode .overlay-detail strong,
+body.light-mode .contact-details__heading {
+    color: #0B1530;
+}
+
+/* Grey text: darker grey so it is easy to read on white */
+body.light-mode .section-copy,
+body.light-mode .section-note,
+body.light-mode .about-copy p,
+body.light-mode .project-item p,
+body.light-mode .showcase-detail,
+body.light-mode p.showcase-intent,
+body.light-mode .showcase-dialog-copy p,
+body.light-mode .overlay-detail,
+body.light-mode .contact-form label,
+body.light-mode .site-nav .nav-link,
+body.light-mode .site-footer {
+    color: #3B4763;
+}
+
+/* Yellow text becomes dark gold */
+body.light-mode .eyebrow,
+body.light-mode .site-mark span,
+body.light-mode .showcase-subtitle,
+body.light-mode .project-item .project-cue,
+body.light-mode .project-item:hover h3,
+body.light-mode .contact-details__label,
+body.light-mode .showcase-dialog-section-title,
+body.light-mode .showcase-dialog-copy h3,
+body.light-mode .overlay-label,
+body.light-mode .site-nav .nav-link:hover,
+body.light-mode .site-nav a.active {
+    color: #7A5A00;
+}
+
+/* Links: dark blue and underlined, so they don't rely on color alone */
+body.light-mode .contact-details__link,
+body.light-mode .overlay-link,
+body.light-mode .contact-email a {
+    color: #0B1530;
+    text-decoration: underline;
+}
+
+/* Hero: the video panel stays dark, so its text stays light */
+body.light-mode .hero-copy h1 {
+    color: #E9ECF1;
+}
+
+body.light-mode .hero-intro {
+    color: #EEF1F8;
+}
+
+body.light-mode .hero-copy .eyebrow {
+    color: #F5D76E;
+}
+
+/* Borders and lines: soft grey */
+body.light-mode section,
+body.light-mode .site-nav,
+body.light-mode .site-footer,
+body.light-mode .about-biography,
+body.light-mode .contact-form,
+body.light-mode .showcase-image,
+body.light-mode .project-item img,
+body.light-mode .resume-preview,
+body.light-mode .showcase-dialog {
+    border-color: #B8BFCC;
+}
+
+/* Form fields: white inside, dark edge, dark text */
+body.light-mode .contact-form input,
+body.light-mode .contact-form textarea {
+    background: #FFFFFF;
+    border-color: #3B4763;
+    color: #0B1530;
+}
+
+/* Yellow buttons: dark edge so they stand out on white */
+body.light-mode .showcase-actions .showcase-button,
+body.light-mode .showcase-actions .showcase-more-button,
+body.light-mode .showcase-website-button,
+body.light-mode .contact-send button,
+body.light-mode .resume-download,
+body.light-mode .back-to-top {
+    border-color: #0B1530;
+}
+
+/* Button hover: dark blue with yellow text
+   (the normal hover makes the button see-through, which would
+   leave yellow text on white) */
+body.light-mode .showcase-actions .showcase-button:hover,
+body.light-mode .showcase-actions .showcase-more-button:hover,
+body.light-mode .showcase-website-button:hover,
+body.light-mode .contact-send button:hover,
+body.light-mode .resume-download:hover {
+    background: #0B1530;
+    color: #F5D76E;
+}
+
+@media (max-width: 760px) {
     .showcase-dialog {
         overflow-y: auto;
     }
@@ -891,7 +1293,14 @@ p.section-note {
         max-height: none;
         overflow: visible;
     }
-    
+    .showcase-dialog.has-project-text .showcase-dialog-content {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase-dialog.has-project-text .project-dialog-text {
+        position: static;   /* back to normal: text flows under the image */
+        padding-right: 32px;
+    }    
 }
 @media (min-width: 760px) {
     .showcase-subtitle {
@@ -931,7 +1340,7 @@ p.section-note {
         position: static;
         flex-direction: column;
         gap: 10px;
-        padding: 12px 4%;
+        padding: 10px 134px 10px 7%;
         
     }
 
@@ -969,6 +1378,7 @@ p.section-note {
         left: 20px;
         width: calc(100% - 40px);
         height: calc(100% - 40px);
+        align-items: center;
     }
 
     /* Photo on top, text underneath */
@@ -1082,6 +1492,7 @@ p.section-note {
     .showcase-dialog-image {
         height: auto;
         max-height: 34vh;
+        border-radius: 12px;;
     }
 
     .showcase-dialog-copy {
@@ -1106,13 +1517,30 @@ p.section-note {
     }
 
     /* On phones the resume moves below the contact form. */
+    /* On phones: form, its button, then resume, its button, then links. */
     .contact-layout {
         grid-template-columns: 1fr;
-        gap: 48px;
+        grid-template-areas:
+            "form"
+            "send"
+            "resume"
+            "download"
+            "links";
     }
-
+    .contact-details {
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+    }
     .site-footer {
         padding: 22px 6%;
+    }
+        .contrast-toggle {
+        top: auto;
+        bottom: 80px;
+    }
+
+    .site-nav {
+        padding: 12px 4%;
     }
 }
 

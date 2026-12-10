@@ -13,17 +13,18 @@
     <header class="site-header" id="home">
         <!-- This navigation stays at the top and highlights the current section. -->
    <nav class="site-nav" aria-label="Main navigation">
-    <a class="site-mark" href="#home">
-        <img class="site-logo" src="images/logo.svg" alt="Logo">
-        <span>Adria Posman</span>
-    </a>
-    <ul class="nav-links">
-        <li><a class="nav-link active" href="#home" aria-current="page">Home</a></li>
-        <li><a class="nav-link" href="#showcase">Showcase</a></li>
-        <li><a class="nav-link" href="#work">Work</a></li>
-        <li><a class="nav-link" href="#about">About</a></li>
-        <li><a class="nav-link" href="#contact">Contact</a></li>
-    </ul>
+        <a class="site-mark" href="#home">
+            <img class="site-logo" src="images/logo.svg" alt="Logo">
+            <span>Adria Posman</span>
+        </a>
+        <ul class="nav-links">
+            <li><a class="nav-link active" href="#home" aria-current="page">Home</a></li>
+            <li><a class="nav-link" href="#showcase">Showcase</a></li>
+            <li><a class="nav-link" href="#work">Work</a></li>
+            <li><a class="nav-link" href="#about">About</a></li>
+            <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <button class="contrast-toggle" type="button">💡 Light</button>
     </nav>
 
         <!-- The video fills most of this panel, behind the introduction and portrait. -->
@@ -36,7 +37,7 @@
                 <div class="hero-copy">
                     <h1 class="hero-slide">Adria Posman</h1>
                     <p class="eyebrow hero-slide">WEBSITE DEVELOPMENT · DATABASE DEVELOPMENT · GRAPHIC DESIGN</p>
-                    <p class="hero-intro hfero-slide">Curious by nature. Creative by design.</p>
+                    
                 </div>
                 <div class="hero-visual">
                     <img class="portrait" src="images/adria-portrait-800.jpg" alt="Portrait of Adria Posman">
@@ -74,13 +75,16 @@
                     <div class="showcase-dialog-side">
                         <h3 class="showcase-dialog-section-title" id="showcase-dialog-section-title">Concept &amp; Intent</h3>
                         <div class="showcase-dialog-copy">
-                                    <p id="showcase-dialog-concept">The site invites travelers to picture themselves in Durango. A mountain banner and the headline “Go where the mountains move you!” set the mood, and the homepage highlights three reasons to visit: local coffee, craft brews and restaurants along historic Main Avenue; the historic steam train through the San Juan Mountains; and trails from easy riverside walks to alpine summits.</p>
-                                    <h3 id="showcase-dialog-interaction-title">Interaction &amp; Build</h3>
-                                    <p id="showcase-dialog-interaction">Visitors move between four pages, including Plan Your Trip and Things to Do, using the navigation bar at the top. Each highlight pairs a photo with a short heading and description inside a light content card over a dark background, and the footer gives a way to get in touch.</p>
+                            <p id="showcase-dialog-concept">The site invites travelers to picture themselves in Durango. A mountain banner and the headline “Go where the mountains move you!” set the mood, and the homepage highlights three reasons to visit: local coffee, craft brews and restaurants along historic Main Avenue; the historic steam train through the San Juan Mountains; and trails from easy riverside walks to alpine summits.</p>
+                            <h3 id="showcase-dialog-interaction-title">Interaction &amp; Build</h3>
+                            <p id="showcase-dialog-interaction">Visitors move between four pages, including Plan Your Trip and Things to Do, using the navigation bar at the top. Each highlight pairs a photo with a short heading and description inside a light content card over a dark background, and the footer gives a way to get in touch.</p>
                         </div>
-                                <a class="showcase-website-button" id="showcase-website-button"
-                                href="https://aposman.csc.flcc.cloud/csc162/projects/project%202/index.html"
-                                target="_blank">Open website</a>
+                            <a class="showcase-website-button" id="showcase-website-button"
+                           href="https://aposman.csc.flcc.cloud/csc162/projects/project%202/index.html"
+                           target="_blank">Open website</a>
+
+                        <!-- Empty box. The script fills it with a project's modal text. -->
+                        <div class="project-dialog-text" id="project-dialog-text"></div>
                     </div>
                 </div>
             </div>
@@ -98,18 +102,55 @@
         <div class="project-grid">
             <article class="project-item">
                 <img src="images/binary-brushstrokes-balanced-1280.jpg" alt="Self portrait with Starry Night and web design background" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
-                <h3 class="project-cue">Photoshop Artwork</h3>
-                <p>Web design · Visual storytelling</p>
+                <h3 class="project-cue">Binary Brushstrokes</h3>
+                <p>Digital Self-Portrait · Adobe Photoshop</p>
+                <div class="project-details" hidden>
+                    <div>
+                        <p class="overlay-label">FEATURED IMAGE PROJECT</p>
+                        <h2 class="overlay-title">Binary Brushstrokes</h2>
+                        <p class="overlay-main"><strong>Binary Brushstrokes</strong> contains imagery of my transition from database architecture and human-centered care to web development and graphic design. Rooted in my own story, the piece brings together the technical logic and visual creativity that shape how I work. It reflects my belief that these disciplines don’t compete. Each one strengthens the others.</p>
+                        <p class="overlay-detail">This composition blends my self-portrait with Van Gogh’s Starry Night, using dispersement effects to transition rigid structure into creative flow. Integrates Dutch script from an 1882 Van Gogh letter on persistence, alongside his ink-drawn boat with spring flowers, symbolizing light and a new journey.</p>
+                    </div>
+                    <p class="overlay-detail"><strong>Tools:</strong> Adobe Photoshop (layer masking, dispersement effects, colour grading, typography)<br>
+                    <strong>Context:</strong> Finger Lakes Community College Computer Imaging Course / Graphic Design Program</p>
+                </div>
             </article>
             <article class="project-item">
                 <img src="images/project-oasis-square-450.jpg" alt="Project Oasis artwork" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
                 <h3 class="project-cue">Project Oasis</h3>
-                <p>Digital concept · Web Modality</p>
+                <p>Multimodal Website · Google Sites</p>
+
+                <!-- Modal text: Project Oasis -->
+                <div class="project-details" hidden>
+                    <div>
+                        <p class="overlay-label">MULTIMODAL WEB PROJECT</p>
+                        <h2 class="overlay-title">Project Oasis</h2>
+                        <p class="overlay-main"><strong>Project Oasis</strong> is a solution I created to involve college students in their own communities. It proposes a network of mobile food markets in food desert locations, run by community college interns, that bring affordable, nutritious food to the people who need it, along with free classes in cooking, food preservation, and food safety.</p>
+                        <p class="overlay-detail">The project demonstrates my research and solution process, starting from the needs of food desert communities and shaped by lessons from urban agriculture research on what makes community food programs last. Business, agricultural, culinary, and health students each play a role, and the Google Site brings it all into one hub that students can reach from their phones or laptops.</p>
+                    </div>
+                    <p class="overlay-detail"><strong>Tools:</strong> Google Sites (text, images, videos, maps, a calendar, and hyperlinks)<br>
+                    <strong>Context:</strong> Finger Lakes Community College Composition course: a multimodal adaptation of my problem-solution essay<br>
+                    <a class="overlay-link" href="https://sites.google.com/view/flccprojectoasis?usp=sharing" target="_blank">Visit the Google Site ↗</a></p>
+                </div>
             </article>
             <article class="project-item">
                 <img src="images/unbridled-dreams-600.jpg" alt="Unbridled Dreams artwork rider on a horse jumping over the moon" loading="lazy" role="button" tabindex="0" aria-haspopup="dialog">
                 <h3 class="project-cue">Unbridled Dreams</h3>
-                <p>Digital concept · Adobe Illustrator</p>
+                <p>Vector Illustration · Adobe Illustrator</p>
+
+                <!-- Modal text: Unbridled Dreams -->
+                <div class="project-details" hidden>
+                    <div>
+                        <p class="overlay-label">FEATURED IMAGE PROJECT</p>
+                        <h2 class="overlay-title">Unbridled Dream</h2>
+                        <p class="overlay-main">For this juxtaposition project, titled Unbridled Dream, I explored juxtaposition by blending the grounded power of a horse with a weightless, trailing dream state. As a non-traditional student, this was my first experience using Adobe Illustrator, which challenged me to bridge the gap between my artistic vision and my technical skill set. 
+                        I particularly like how the horse's form appears to dissolve into a dynamic dream trail. Overall, this project has been a rewarding first step into digital design, leaving me inspired to continue refining my craft and exploring new ways to bring my creative visions to life. 
+                        </p>
+                        <p class="overlay-detail">This composition combines custom vector paths, tapered shapes, and gradient techniques to create a sense of movement. The self-portrait anchors personal milestones in bold, clean graphic form.</p>
+                    </div>
+                    <p class="overlay-detail"><strong>Tools:</strong> Adobe Illustrator (Pen Tool, tapered paths, custom brushes, typography, vector layering)<br>
+                    <strong>Context:</strong> Finger Lakes Community College — Computer Imaging Course / Graphic Design Program</p>
+                </div>
             </article>
         </div>
         </section>
@@ -129,70 +170,65 @@
         </section>
         <!-- Contact destination for the navigation. -->
         <section class="content-section contact-section" id="contact">
-            <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
-            <h2>Let's make<br>something matter.</h2>
-            <p class="section-copy">I'm open to thoughtful collaborations across web, data, and design.</p>
-        </section>
-        <!-- Contact area: form and links on the left, resume on the right. -->
-        <section class="content-section contact-form-section">
-            <div class="contact-layout">
+            <p class="eyebrow">WHAT'S YOUR STORY?</p>
+    <!-- Heading and intro span the full width. -->
+        <div class="contact-intro">
+            <h2>Let's Connect</h2>
+            <p class="section-copy">Design, code, and data, built around people who use them.</p>
+            <p class="section-copy">Whether you have a role to fill, a project to discuss, or an idea you want to explore, I'd love to hear from you. I am open to full-time, freelance, and creative opportunities.</p>
+        </div>
+        <div class="contact-details">
+            <p class="contact-details__label">CONTACT DETAILS</p>
 
-                <!-- LEFT SIDE: message form, email link, and social media links. -->
-                <div class="contact-left">
-                    <h2>Let's Connect</h2>
-                    <p>Whether you have a role to fill, a project to discuss, or an idea you want to explore, I'd love to hear from you. I am open to full-time, freelance, and creative opportunities.</p>
-
-                    <!-- action="mailto:..." opens the visitor's email app with the message filled in.
-                         enctype="text/plain" keeps the message readable instead of coded text. -->
-                    <form class="contact-form" action="mailto:adriaposman@gmail.com" method="post" enctype="text/plain">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required>
-
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
-
-                        <button type="submit">Send Message</button>
-                    </form>
-
-                    <!-- A plain email link for visitors who prefer their own email app. -->
-                    <p class="contact-email">
-                        Or email me directly:
-                        <a href="mailto:adriaposman@gmail.com">adriaposman@gmail.com</a>
-                    </p>
-
-                    <!-- Social media links. target="_blank" opens each one in a new tab. -->
-                    <ul class="social-links">
-                        <li><a href="https://www.linkedin.com/in/adriaposman" target="_blank">LinkedIn</a></li>
-                        <!-- TO DO: replace the # with your YouTube channel URL. -->
-                        <li><a href="#" target="_blank">YouTube</a></li>
-                        <!-- TO DO: replace the # with your Facebook page URL. -->
-                        <li><a href="#" target="_blank">Facebook</a></li>
-                    </ul>
-                </div>
-
-                <!-- RIGHT SIDE: resume preview and download button. -->
-                <div class="contact-right">
-                    <p class="eyebrow">MY RESUME</p>
-                    <!-- Clicking the image opens the full PDF in a new tab. -->
-                    <a class="resume-preview-link" href="resume/Adria-Posman-Resume.pdf" target="_blank">
-                        <img class="resume-preview" src="images/resume-preview.jpg" alt="Preview of Adria Posman's resume. Click to open the full PDF.">
-                    </a>
-                    <!-- The download attribute saves the PDF instead of opening it. -->
-                    <a class="resume-download" href="resume/Adria-Posman-Resume.pdf" download>Download Resume (PDF)</a>
-                </div>
-
+            <div class="contact-details__item">
+                <h3 class="contact-details__heading">Email</h3>
+                <a class="contact-details__link" href="mailto:adriaposman@gmail.com">adriaposman@gmail.com ↗</a>
             </div>
-        </section>
+
+            <div class="contact-details__item">
+                <h3 class="contact-details__heading">LinkedIn</h3>
+                <a class="contact-details__link" href="https://www.linkedin.com/in/adriaposman">linkedin.com/in/adriaposman ↗</a>
+            </div>
+        </div>
+        
+        <!-- Row 1: form and resume. Row 2: buttons. Row 3: email and social links. -->
+        <div class="contact-layout">
+            <form class="contact-form" id="contact-form" action="https://formspree.io/f/xjyrgnwg" method="post">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+            </form>
+
+            <a class="resume-preview-link" href="images/resume-preview.jpg" target="_blank">
+                <img class="resume-preview" src="images/resume-preview.jpg" alt="Preview of Adria Posman's resume">
+            </a>
+
+            <div class="contact-send">
+                <!-- form="contact-form" lets this button submit the form even though it sits outside it. -->
+                <button type="submit" form="contact-form">Send Message</button>
+            </div>
+
+            <div class="contact-download">
+                <a class="resume-download" href="resume/Adria-Posman-Resume.pdf" download>Download Resume (PDF)</a>
+            </div>
+
+            
+        </div>
+    </section>
     </main>
 
     <!-- A small footer closes the page. -->
     <footer class="site-footer">
         <p>Copyright &copy; 2026 Adria Posman. All Rights Reserved.</p>
-        <a href="#home">Back to top ↑</a>
+        
     </footer>
+        <a class="back-to-top" href="#home">↑ Top</a>
+        
     <!-- Highlight the navigation link for the section currently at the top. -->
     <script>
         // querySelectorAll collects every match; querySelector would return only one.
@@ -210,6 +246,7 @@
         const showcaseDialogInteraction = document.querySelector("#showcase-dialog-interaction");
         const showcaseWebsiteButton = document.querySelector("#showcase-website-button");
         const projectImageSelector = ".showcase-image, .project-item img";
+        const projectDialogText = document.querySelector("#project-dialog-text");
         const originalShowcaseDetails = {
             title: showcaseDialogTitle.textContent,
             sectionTitle: showcaseDialogSectionTitle.textContent,
@@ -224,29 +261,48 @@
             showcaseDialogImage.src = image.src;
             showcaseDialogImage.alt = image.alt;
 
+            // Does this card have its own modal text?
+            // (projectCard is null for the Durango showcase, so check that first.)
+            let projectDetails = null;
             if (projectCard) {
-                const projectTitle = projectCard.querySelector("h3");
-                const projectDescription = projectCard.querySelector("p");
+                projectDetails = projectCard.querySelector(".project-details");
+            }
 
-                if (!projectTitle || !projectDescription) {
-                    throw new Error("Each project image needs a project heading and description.");
-                }
+            if (projectDetails) {
+                // innerHTML is the HTML inside an element, tags included.
+                // Copying it moves the whole block (label, title, paragraphs) into the modal.
+                projectDialogText.innerHTML = projectDetails.innerHTML;
 
-                showcaseDialogTitle.textContent = projectTitle.textContent.trim();
-                showcaseDialogSectionTitle.textContent = "Project Overview";
-                showcaseDialogConcept.textContent = projectDescription.textContent.trim();
-                showcaseDialogInteractionTitle.hidden = true;
-                showcaseDialogInteraction.hidden = true;
-                showcaseWebsiteButton.hidden = true;
+                // This class switches the CSS to the image-left, text-right layout.
+                showcaseDetailsDialog.classList.add("has-project-text");
             } else {
-                showcaseDialogTitle.textContent = originalShowcaseDetails.title;
-                showcaseDialogSectionTitle.textContent = originalShowcaseDetails.sectionTitle;
-                showcaseDialogConcept.textContent = originalShowcaseDetails.concept;
-                showcaseDialogInteractionTitle.textContent = originalShowcaseDetails.interactionTitle;
-                showcaseDialogInteraction.textContent = originalShowcaseDetails.interaction;
-                showcaseDialogInteractionTitle.hidden = false;
-                showcaseDialogInteraction.hidden = false;
-                showcaseWebsiteButton.hidden = false;
+                // Back to the normal layout for everything else.
+                showcaseDetailsDialog.classList.remove("has-project-text");
+
+                if (projectCard) {
+                    const projectTitle = projectCard.querySelector("h3");
+                    const projectDescription = projectCard.querySelector("p");
+
+                    if (!projectTitle || !projectDescription) {
+                        throw new Error("Each project image needs a project heading and description.");
+                    }
+
+                    showcaseDialogTitle.textContent = projectTitle.textContent.trim();
+                    showcaseDialogSectionTitle.textContent = "Project Overview";
+                    showcaseDialogConcept.textContent = projectDescription.textContent.trim();
+                    showcaseDialogInteractionTitle.hidden = true;
+                    showcaseDialogInteraction.hidden = true;
+                    showcaseWebsiteButton.hidden = true;
+                } else {
+                    showcaseDialogTitle.textContent = originalShowcaseDetails.title;
+                    showcaseDialogSectionTitle.textContent = originalShowcaseDetails.sectionTitle;
+                    showcaseDialogConcept.textContent = originalShowcaseDetails.concept;
+                    showcaseDialogInteractionTitle.textContent = originalShowcaseDetails.interactionTitle;
+                    showcaseDialogInteraction.textContent = originalShowcaseDetails.interaction;
+                    showcaseDialogInteractionTitle.hidden = false;
+                    showcaseDialogInteraction.hidden = false;
+                    showcaseWebsiteButton.hidden = false;
+                }
             }
 
             showcaseDetailsDialog.showModal();
@@ -314,6 +370,34 @@
 
         window.addEventListener("scroll", updateActiveLink);
         window.addEventListener("load", updateActiveLink);
+                // ---------- Light mode button ----------
+        // Clicking it adds or removes the class "light-mode" on <body>,
+        // swaps the logo, and updates the button text.
+        const contrastButton = document.querySelector(".contrast-toggle");
+        const siteLogo = document.querySelector(".site-logo");
+
+        contrastButton.addEventListener("click", function () {
+            document.body.classList.toggle("light-mode");
+
+            if (document.body.classList.contains("light-mode")) {
+                contrastButton.textContent = "🌙 Dark";
+                siteLogo.src = "images/logo_dark.svg";   // logo for the light background
+            } else {
+                contrastButton.textContent = "💡 Light";
+                siteLogo.src = "images/logo.svg";        // original logo
+            }
+        });
+                // ---------- Top button ----------
+        // Show it only after the visitor scrolls past the home section.
+        const backToTop = document.querySelector(".back-to-top");
+
+        window.addEventListener("scroll", function () {
+            if (window.scrollY > 600) {
+                backToTop.classList.add("is-visible");
+            } else {
+                backToTop.classList.remove("is-visible");
+            }
+        });
     </script>
 </body>
 </html> 
