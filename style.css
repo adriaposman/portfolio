@@ -1330,6 +1330,11 @@ body.light-mode .project-item:hover .project-cue {
     text-decoration: none;
     
 }
+/* Light mode: dark text on the light background */
+body.light-mode .footer-title,
+body.light-mode .site-footer a {
+    color: #0B1530;
+}
 @media (max-width: 760px) {
     .showcase-dialog {
         overflow-y: auto;
@@ -1409,6 +1414,10 @@ body.light-mode .project-item:hover .project-cue {
         height: 38px;
     }
 
+    .site-nav {
+        padding: 12px 4%;
+    }
+    
     .site-nav ul {
         flex-direction: column;
         align-items: center;
@@ -1594,9 +1603,16 @@ body.light-mode .project-item:hover .project-cue {
         top: auto;
         bottom: 80px;
     }
-
-    .site-nav {
-        padding: 12px 4%;
+    .footer-top {
+        flex-direction: column;
+        gap: 24px;
     }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    
 }
 
