@@ -1064,24 +1064,70 @@ p.section-note {
   text-decoration: none;
 }
 .social-links__item:hover { color: #F5D76E; }
-/* Keep the footer simple and aligned with the page content. */
+/* ---------- Footer ---------- */
 .site-footer {
-    display: flex;
-    justify-content: space-between;
-    padding: 24px 7%;
+    padding: 40px 7% 24px;
     border-top: 1px solid rgba(238, 241, 248, 0.18);
     color: #A9B4CC;
-    font-size: 0.8rem;
 }
 
-.site-footer p {
-    margin: 0;
+/* Title and LinkedIn on the left, page links on the right */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+}
+
+.footer-title {
+    display: block;
+    margin: 0 0 18px;
+    color: #EEF1F8;
+    font-size: 1.2rem;
+    font-weight: 600;
 }
 
 .site-footer a {
-    color: #F5D76E;
+    color: #EEF1F8;
     text-decoration: none;
 }
+
+.site-footer a:hover {
+    color: #F5D76E;
+}
+
+.footer-links {
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-copyright {
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+/* Light mode: dark text on the light background */
+body.light-mode .footer-title,
+body.light-mode .site-footer a {
+    color: #0B1530;
+}
+
+/* Phones: stack the links under the title */
+@media (max-width: 700px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+}
+
 /* ---------- Back to top button ----------
    position: fixed pins it to the browser window, so it stays
    in the bottom-right corner while the page scrolls. */
