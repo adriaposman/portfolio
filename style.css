@@ -9,6 +9,7 @@
    #A9B4CC  Mist           – smaller grey-blue text
    #2B3858  Soft line      – borders and dividers
    #111C3A  Box blue       – background of the boxes
+   #C7D3EA  Dawn blue      – light mode nav bar
    ========================================================= */
 
 
@@ -79,7 +80,7 @@ section {
     width: 100%;
     min-height: 76px;
     padding: 10px 150px 10px 7%;   /* top, right, bottom, left: room on the right for the Light button */
-    background: rgba(11, 21, 48, 0.96);
+    background: rgba(11, 21, 48, 0.94);
     border-bottom: 1px solid rgba(238, 241, 248, 0.18);
 }
 
@@ -848,7 +849,7 @@ p.section-note {
    the buttons share row 2, and the email and social links sit in row 3. */
 .contact-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+     grid-template-columns: 2fr 3fr;   /* form takes 2 parts, resume takes 3 */
     grid-template-areas:
         "form   resume"
         "send   download"
@@ -869,7 +870,7 @@ p.section-note {
 .contact-section > .contact-intro,
 .contact-section > .contact-details,
 .contact-section > .contact-layout {
-    max-width: 1200px;
+    max-width: 1400px;
     margin-left: auto;
     margin-right: auto;
 }
@@ -1158,11 +1159,12 @@ p.section-note {
 /* White backgrounds */
 body.light-mode,
 body.light-mode .site-header,
-body.light-mode .site-nav,
 body.light-mode .showcase-dialog {
     background: #E9ECF1;
 }
-
+body.light-mode .site-nav {
+    background: #C7D3EA;
+}
 /* Light grey box so the biography still stands out */
 body.light-mode .about-biography {
     background: #F2F4F8;

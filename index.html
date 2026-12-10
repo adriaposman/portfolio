@@ -57,6 +57,18 @@
                     <p class="showcase-detail"><strong>Built with:</strong> HTML and CSS</p>
                     <p class="showcase-detail"><strong>Context:</strong> Finger Lakes Community College, CSC 162 Project</p>
                     <p class="showcase-detail showcase-intent"><strong>Intent:</strong> To create a four-page tourism website for the city of Durango, Colorado.</p>
+                    <!-- Modal text: Durango Travel -->
+                    <div class="project-details" hidden>
+                        <div>
+                            <p class="overlay-label">SHOWCASE WEBSITE PROJECT</p>
+                            <h2 class="overlay-title">Durango Travel</h2>
+                            <p class="overlay-main"><strong>Durango Travel</strong> invites travelers to picture themselves in Durango. A mountain banner and the headline “Go where the mountains move you!” set the mood, and the homepage highlights three reasons to visit: local coffee, craft brews and restaurants along historic Main Avenue; the historic steam train through the San Juan Mountains; and trails from easy riverside walks to alpine summits.</p>
+                            <p class="overlay-detail">Visitors move between four pages, including Plan Your Trip and Things to Do, using the navigation bar at the top. Each highlight pairs a photo with a short heading and description inside a light content card over a dark background, and the footer gives a way to get in touch.</p>
+                        </div>
+                        <p class="overlay-detail"><strong>Built with:</strong> HTML and CSS<br>
+                        <strong>Context:</strong> Finger Lakes Community College, CSC 162 Project<br>
+                        <a class="overlay-link" href="https://aposman.csc.flcc.cloud/csc162/projects/project%202/index.html" target="_blank">Open the website ↗</a></p>
+                    </div>
                     <div class="showcase-actions">
                         <button class="showcase-more-button" type="button" aria-haspopup="dialog" aria-controls="showcase-details-dialog">Show more details</button>
                         <a class="showcase-button" href="#work">Explore my work ↓</a>
@@ -80,7 +92,7 @@
                             <p id="showcase-dialog-interaction">Visitors move between four pages, including Plan Your Trip and Things to Do, using the navigation bar at the top. Each highlight pairs a photo with a short heading and description inside a light content card over a dark background, and the footer gives a way to get in touch.</p>
                         </div>
                             <a class="showcase-website-button" id="showcase-website-button"
-                           href="https://aposman.csc.flcc.cloud/csc162/projects/project%202/index.html"
+                           href="https://adriaposman.github.io/portfolio/durango/index.html"
                            target="_blank">Open website</a>
 
                         <!-- Empty box. The script fills it with a project's modal text. -->
@@ -257,7 +269,7 @@
         };
 
         function openProjectDetails(image) {
-            const projectCard = image.closest(".project-item");
+            const projectCard = image.closest(".project-item, .showcase-section"); /*closest finds the nearest parent to match*/
             showcaseDialogImage.src = image.src;
             showcaseDialogImage.alt = image.alt;
 
