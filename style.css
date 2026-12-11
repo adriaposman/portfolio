@@ -1138,18 +1138,6 @@ body.light-mode .site-footer a {
     color: #0B1530;
 }
 
-/* Phones: stack the links under the title */
-@media (max-width: 700px) {
-    .footer-top {
-        flex-direction: column;
-        gap: 24px;
-    }
-
-    .footer-links {
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-}
 
 /* ---------- Back to top button ----------
    position: fixed pins it to the browser window, so it stays
@@ -1363,7 +1351,11 @@ body.light-mode .site-footer {
     background-color: #A9B4CC;
     color: #0B1530;
 }
-
+/* Light mode footer links: dark plum on hover, no underline */
+body.light-mode .site-footer a:hover {
+    color: #5A3A59;
+    text-decoration: none;
+}
 @media (max-width: 760px) {
     .showcase-dialog {
         overflow-y: auto;
@@ -1397,29 +1389,24 @@ body.light-mode .site-footer {
         transform: translateY(-4px);
     }
 }
-/* accessibility: highlight the link when tabbing through the page */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
+
+
+
+
+
+/* Mobile and narrow windows. */
+
+/* Phones: stack the links under the title */
+@media (max-width: 700px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 24px;
     }
 
-    .hero-slide {
-        animation: none;
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 20px;
     }
-}
-/* The animation itself: start hidden to the left, end in place */
-@keyframes slide-out {
-    from {
-        transform: translateX(-110%);
-        opacity: 0;
-    }
-    to {
-        transform: translateX(0);
-        opacity: 1;
-    }
-}
-/* Mobile and narrow windows. */
-@media (max-width: 700px) {
     .site-header {
         margin-top: 0;
         padding-top: 0;
@@ -1649,6 +1636,26 @@ body.light-mode .site-footer {
         gap: 20px;
     }
 
-    
+/* accessibility: highlight the link when tabbing through the page */
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        .hero-slide {
+            animation: none;
+        }
+    }
+    /* The animation itself: start hidden to the left, end in place */
+    @keyframes slide-out {
+        from {
+            transform: translateX(-110%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+}           
 }
 
