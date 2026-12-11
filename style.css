@@ -1494,12 +1494,6 @@ body.light-mode .site-footer a:hover {
         box-shadow: 0 5px 10px rgba(11, 21, 48, 0.6);
     }
 
-    .hero-copy {
-        grid-row: 2;                   /* text second */
-        padding: 24px 16px;
-        overflow: hidden;
-    }
-
     .hero-copy h1 {
         font-size: 2.6rem;
     }
@@ -1667,5 +1661,5 @@ body.light-mode .site-footer a:hover {
             opacity: 1;
         }
 }           
-}
+
 
