@@ -299,20 +299,19 @@
             if (projectCard) {
                 projectDetails = projectCard.querySelector(".project-details");
             }
-
             if (projectDetails) {
-                // innerHTML is the HTML inside an element, tags included.
-                // Copying it moves the whole block (label, title, paragraphs) into the modal.
                 projectDialogText.innerHTML = projectDetails.innerHTML;
 
                 // This class switches the CSS to the image-left, text-right layout.
                 showcaseDetailsDialog.classList.add("has-project-text");
+
                 // Is this the Durango showcase? Then add "is-showcase" for its own layout.
-            if (projectCard.classList.contains("showcase-section")) {
-                showcaseDetailsDialog.classList.add("is-showcase");
-            } else {
-                showcaseDetailsDialog.classList.remove("is-showcase");
-            }    
+                if (projectCard.classList.contains("showcase-section")) {
+                    showcaseDetailsDialog.classList.add("is-showcase");
+                } else {
+                    showcaseDetailsDialog.classList.remove("is-showcase");
+                }
+    
             } else {
                 // Back to the normal layout for everything else.
                 showcaseDetailsDialog.classList.remove("has-project-text");
