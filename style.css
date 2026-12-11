@@ -797,6 +797,7 @@ p.showcase-intent {
     float: right;            /* sits on the right, on the same line as the text before it */
     color: #F5D76E;
     font-weight: 700;
+    text-decoration: none;
 }
 
 .overlay-link:hover {
