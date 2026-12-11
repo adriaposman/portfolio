@@ -730,13 +730,32 @@ p.showcase-intent {
 .showcase-dialog.is-showcase .project-dialog-text p {
     text-align: left;       /* every line starts at the same left edge */
 }
+
+/* Showcase (Durango) modal: less space at the top */
+.showcase-dialog.is-showcase {
+    padding-top: 24px;
+}
+
+/* Smaller image, so the text below it fits on screen */
+.showcase-dialog.is-showcase .overlay-image {
+    width: auto;            /* width follows the height, so the shape stays the same */
+    max-width: 100%;
+    max-height: 45vh;       /* at most 45% of the window height */
+    margin: 4px 0 16px;
+}
+
+/* Tighter spacing under the title */
+.showcase-dialog.is-showcase .overlay-title {
+    margin-bottom: 8px;
+}
 /* Hide the modal's scrollbar but still let it scroll
    when the text is taller than the window.
    scrollbar-width: none works in Chrome, Edge and Firefox.
    ::-webkit-scrollbar is a special selector for Safari's scrollbar.
    Simpler version: leave these two rules out and the scrollbar
    will only show when the text doesn't fit. */
-.showcase-dialog.has-project-text {
+
+   .showcase-dialog.has-project-text {
     scrollbar-width: none;
 }
 
@@ -775,8 +794,9 @@ p.showcase-intent {
 }
 
 .overlay-link {
-    display: inline-block;   /* lets margin-top work on a link */
-    margin-top: 30px;
+    display: block;          /* own line, so it can line up on the right */
+    margin-top: 20px;
+    text-align: right;       /* moves the link to the right edge */
     color: #F5D76E;
     font-weight: 700;
 }
