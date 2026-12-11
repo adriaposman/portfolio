@@ -738,9 +738,8 @@ p.showcase-intent {
 
 /* Smaller image, so the text below it fits on screen */
 .showcase-dialog.is-showcase .overlay-image {
-    width: auto;            /* width follows the height, so the shape stays the same */
-    max-width: 100%;
-    max-height: auto;
+    width: 100;            /* width follows the height, so the shape stays the same */
+    height: auto;
     margin: 4px 0 16px;
 }
 
