@@ -1639,7 +1639,7 @@ body.light-mode .site-footer a:hover {
         flex-wrap: wrap;
         gap: 20px;
     }
-
+}
 /* accessibility: highlight the link when tabbing through the page */
     @media (prefers-reduced-motion: reduce) {
         html {
