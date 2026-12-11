@@ -794,9 +794,7 @@ p.showcase-intent {
 }
 
 .overlay-link {
-    display: block;          /* own line, so it can line up on the right */
-    margin-top: 20px;
-    text-align: right;       /* moves the link to the right edge */
+    float: right;            /* sits on the right, on the same line as the text before it */
     color: #F5D76E;
     font-weight: 700;
 }
