@@ -698,23 +698,26 @@ p.showcase-intent {
 .showcase-dialog.has-project-text .showcase-dialog-image {
     align-self: start;
 }
-/* Durango showcase modal only: large image on top, text underneath.
-   :has() checks what is inside the dialog, so these rules only apply
-   when the modal is showing the Durango image. */
-.showcase-dialog.has-project-text:has(.showcase-dialog-image[src*="durango"]) .showcase-dialog-content {
-    grid-template-columns: 1fr;        /* one column: image, then text */
+
+/* Showcase (Durango) modal only: one column, so the title,
+   image and details stack from top to bottom. */
+.showcase-dialog.is-showcase .showcase-dialog-content {
+    grid-template-columns: 1fr;
 }
 
-.showcase-dialog.has-project-text:has(.showcase-dialog-image[src*="durango"]) .showcase-dialog-image {
+/* Hide the side image. The Durango text has its own image under the title. */
+.showcase-dialog.is-showcase .showcase-dialog-image {
+    display: none;
+}
+
+/* The image inside the Durango text */
+.overlay-image {
+    display: block;
     width: 100%;
-    max-width: 1200px;                 /* large, but not wider than this */
-    justify-self: center;
-}
-
-.showcase-dialog.has-project-text:has(.showcase-dialog-image[src*="durango"]) .project-dialog-text {
-    max-width: 1200px;                 /* text lines up with the image */
-    justify-self: center;
-    padding-right: 0;
+    height: auto;
+    margin: 10px 0 24px;
+    border: 1px solid rgba(238, 241, 248, 0.24);
+    border-radius: 12px;
 }
 /* Hide the modal's scrollbar but still let it scroll
    when the text is taller than the window.

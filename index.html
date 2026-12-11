@@ -64,6 +64,7 @@
                         <div>
                             <p class="overlay-label">SHOWCASE WEBSITE PROJECT</p>
                             <h2 class="overlay-title">Durango Travel</h2>
+                            <img class="overlay-image" src="images/durango-travel-600.jpg" alt="Durango Travel website homepage">
                             <p class="overlay-main"><strong>Durango Travel</strong> invites travelers to picture themselves in Durango. A mountain banner and the headline “Go where the mountains move you!” set the mood, and the homepage highlights three reasons to visit: local coffee, craft brews and restaurants along historic Main Avenue; the historic steam train through the San Juan Mountains; and trails from easy riverside walks to alpine summits.</p>
                             <p class="overlay-detail">Visitors move between four pages, including Plan Your Trip and Things to Do, using the navigation bar at the top. Each highlight pairs a photo with a short heading and description inside a light content card over a dark background, and the footer gives a way to get in touch.</p>
                         </div>
@@ -306,6 +307,12 @@
 
                 // This class switches the CSS to the image-left, text-right layout.
                 showcaseDetailsDialog.classList.add("has-project-text");
+                // Is this the Durango showcase? Then add "is-showcase" for its own layout.
+            if (projectCard.classList.contains("showcase-section")) {
+                showcaseDetailsDialog.classList.add("is-showcase");
+            } else {
+                showcaseDetailsDialog.classList.remove("is-showcase");
+            }    
             } else {
                 // Back to the normal layout for everything else.
                 showcaseDetailsDialog.classList.remove("has-project-text");
