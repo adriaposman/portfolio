@@ -1492,7 +1492,7 @@ body.light-mode .site-footer a:hover {
         height: 320px;
         object-fit: cover;
         object-position: center top;   /* keep your face in view when cropped */
-        border-radius: 12px 12px 0 0;  /* rounded on top, joins the text below */
+        border-radius: 0 0 12px 12px;  /* rounded on top, joins the text below */
         box-shadow: 0 5px 5px #0B1530; /* shadow falls down toward the text */
     
     }
