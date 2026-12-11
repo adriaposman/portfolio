@@ -719,6 +719,17 @@ p.showcase-intent {
     border: 1px solid rgba(238, 241, 248, 0.24);
     border-radius: 12px;
 }
+/* Showcase (Durango) modal: label, title, image and paragraphs
+   share one centred column with the same left and right edges. */
+.showcase-dialog.is-showcase .project-dialog-text {
+    max-width: 1000px;      /* width of the column */
+    margin: 0 auto;         /* centres the column in the modal */
+    padding-right: 0;       /* removes the extra space on the right */
+}
+
+.showcase-dialog.is-showcase .project-dialog-text p {
+    text-align: left;       /* every line starts at the same left edge */
+}
 /* Hide the modal's scrollbar but still let it scroll
    when the text is taller than the window.
    scrollbar-width: none works in Chrome, Edge and Firefox.
