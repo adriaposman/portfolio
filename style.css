@@ -698,7 +698,24 @@ p.showcase-intent {
 .showcase-dialog.has-project-text .showcase-dialog-image {
     align-self: start;
 }
+/* Durango showcase modal only: large image on top, text underneath.
+   :has() checks what is inside the dialog, so these rules only apply
+   when the modal is showing the Durango image. */
+.showcase-dialog.has-project-text:has(.showcase-dialog-image[src*="durango"]) .showcase-dialog-content {
+    grid-template-columns: 1fr;        /* one column: image, then text */
+}
 
+.showcase-dialog.has-project-text:has(.showcase-dialog-image[src*="durango"]) .showcase-dialog-image {
+    width: 100%;
+    max-width: 1200px;                 /* large, but not wider than this */
+    justify-self: center;
+}
+
+.showcase-dialog.has-project-text:has(.showcase-dialog-image[src*="durango"]) .project-dialog-text {
+    max-width: 1200px;                 /* text lines up with the image */
+    justify-self: center;
+    padding-right: 0;
+}
 /* Hide the modal's scrollbar but still let it scroll
    when the text is taller than the window.
    scrollbar-width: none works in Chrome, Edge and Firefox.
