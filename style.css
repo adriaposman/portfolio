@@ -274,8 +274,9 @@ section {
     inset: 0;
     width: 100%;
     height: 100%;
-    border-radius: 12px;         /* rounded on the left only */
+    border-radius: 12px 0 0 12px;         /* rounded on the left only */
     object-fit: cover;
+    box-shadow: 5px 0px 5px #0B1530;
 }
 
 .hero-roles {
@@ -356,7 +357,7 @@ section {
     text-align: justify;
 }
 
-about-copy {
+.about-copy {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1357,6 +1358,12 @@ body.light-mode .footer-title,
 body.light-mode .site-footer a {
     color: #0B1530;
 }
+/* Light mode footer: mist background with dark blue text */
+body.light-mode .site-footer {
+    background-color: #A9B4CC;
+    color: #0B1530;
+}
+
 @media (max-width: 760px) {
     .showcase-dialog {
         overflow-y: auto;
@@ -1625,11 +1632,12 @@ body.light-mode .site-footer a {
     }
     .site-footer {
         padding: 22px 6%;
+        
     }
-    .contrast-toggle {
-        position: absolute;   /* stays at the top of the page and scrolls away with the nav */
-        top: 16px;
-        right: 8px;
+        
+    .contrast-toggle { /* Phones: the Light button sits under the nav links, centered in the same column. */
+        position: static;     /* back in the normal flow of the nav */
+        margin: 8px 0 4px;    /* a little space above and below */
     }
     .footer-top {
         flex-direction: column;
