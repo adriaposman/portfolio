@@ -69,7 +69,7 @@
                         </div>
                         <p class="overlay-detail"><strong>Built with:</strong> HTML and CSS<br>
                         <strong>Context:</strong> Finger Lakes Community College, CSC 162 Project<br>
-                        <a class="overlay-link" href="durango/index.html" target="_blank">Open the website ↗</a></p>
+                        <a class="overlay-link" href="https://sites.google.com/view/flccprojectoasis?usp=sharing" target="_blank" rel="noopener noreferrer">Visit the Google Site</a></p>
                     </div>
                     <div class="showcase-actions">
                         <button class="showcase-more-button" type="button" aria-haspopup="dialog" aria-controls="showcase-details-dialog">Show more details</button>
@@ -218,22 +218,32 @@
                 <textarea id="message" name="message" required></textarea>
             </form>
 
-            <a class="resume-preview-link" href="images/resume-preview.jpg" target="_blank">
-                <img class="resume-preview" src="images/resume-preview.jpg" alt="Preview of Adria Posman's resume">
-            </a>
+        <div class="resume-preview-link resume-card">
+            <img class="resume-preview" src="images/resume-preview.jpg" alt="Preview of Adria Posman's resume" role="button" tabindex="0" aria-haspopup="dialog">
+
+        <!-- Modal text: Resume -->
+            <div class="project-details" hidden>
+                <div>
+                    <p class="overlay-label">RESUME</p>
+                    <h2 class="overlay-title">Adria Posman</h2>
+                    <p class="overlay-main">Web development, database development and graphic design.</p>
+                    <p class="overlay-detail">Download the PDF to save or print a copy.</p>
+                </div>
+                    <a class="resume-download" href="resume/Adria-Posman-Resume.pdf" download>Download Resume (PDF)</a>
+                </div>
+            </div>
 
             <div class="contact-send">
-                <!-- form="contact-form" lets this button submit the form even though it sits outside it. -->
+            <!-- form="contact-form" lets this button submit the form even though it sits outside it. -->
                 <button type="submit" form="contact-form">Send Message</button>
             </div>
 
             <div class="contact-download">
                 <a class="resume-download" href="resume/Adria-Posman-Resume.pdf" download>Download Resume (PDF)</a>
             </div>
-
-            
         </div>
     </section>
+        <a class="back-to-top" href="#home">↑ Top</a>
     </main>
 
     <!-- A small footer closes the page. -->
@@ -241,7 +251,7 @@
     <div class="footer-top">
         <div class="footer-brand">
             <a class="footer-title" href="#home">Adria Posman / Portfolio</a>
-            <a href="https://www.linkedin.com/in/adriaposman" target="_blank">LinkedIn ↗</a>
+            <a href="https://www.linkedin.com/in/adriaposman" target="_blank">LinkedIn</a>
         </div>
         <ul class="footer-links">
             <li><a href="#home">Home</a></li>
@@ -269,7 +279,7 @@
         const showcaseDialogInteractionTitle = document.querySelector("#showcase-dialog-interaction-title");
         const showcaseDialogInteraction = document.querySelector("#showcase-dialog-interaction");
         const showcaseWebsiteButton = document.querySelector("#showcase-website-button");
-        const projectImageSelector = ".showcase-image, .project-item img";
+        const projectImageSelector = ".showcase-image, .project-item img, .resume-preview";
         const projectDialogText = document.querySelector("#project-dialog-text");
         const originalShowcaseDetails = {
             title: showcaseDialogTitle.textContent,
@@ -281,7 +291,7 @@
         };
 
         function openProjectDetails(image) {
-            const projectCard = image.closest(".project-item, .showcase-section"); /*closest finds the nearest parent to match*/
+            const projectCard = image.closest(".project-item, .resume-card, .showcase-section"); /*closest finds the nearest parent to match*/
             showcaseDialogImage.src = image.src;
             showcaseDialogImage.alt = image.alt;
 
@@ -333,8 +343,18 @@
         }
 
         showcaseDetailsButton.addEventListener("click", () => openProjectDetails(showcasePreview));
-        const mainContent = document.querySelector("main");
+            const mainContent = document.querySelector("main");
+        // Clicking the dark backdrop outside the modal also closes it.
+        showcaseDetailsDialog.addEventListener("click", event => {
+            const box = showcaseDetailsDialog.getBoundingClientRect();
+            const clickedOutside =
+            event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom;
 
+    if (event.target === showcaseDetailsDialog && clickedOutside) {
+        showcaseDetailsDialog.close();
+    }
+});
         mainContent.addEventListener("click", event => {
             if (!(event.target instanceof Element)) {
                 return;
