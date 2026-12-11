@@ -224,7 +224,9 @@ section {
     margin-left: auto;
     margin-right: auto;
 }
-
+p.eyebrow {
+    font-size: 1.0rem;
+}
 
 .section-copy,
 .section-note,
