@@ -722,9 +722,10 @@ p.showcase-intent {
 /* Showcase (Durango) modal: label, title, image and paragraphs
    share one centred column with the same left and right edges. */
 .showcase-dialog.is-showcase .project-dialog-text {
-    max-width: 1200px;      /* width of the column */
+    max-width: 1050px;      /* a little narrower, so the image is a little shorter */
     margin: 0 auto;         /* centres the column in the modal */
     padding-right: 0;       /* removes the extra space on the right */
+    gap: 4px;               /* less space between the title, image and paragraphs */
 }
 
 .showcase-dialog.is-showcase .project-dialog-text p {
