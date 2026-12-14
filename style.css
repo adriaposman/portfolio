@@ -3,19 +3,20 @@
 /* =========================================================
    Adria Posman – Portfolio stylesheet
 
-   NIGHT SKY COLOUR GUIDE (from my artwork)
-   #0B1530  Galaxy blue    – page background, button text
-   #0F3D4A  Deep teal      – bottom of the background gradient
-   #F5D76E  Starlight yellow – buttons, links, hover
-   #EEF1F8  Moonlight      – main text
-   #A9B4CC  Mist           – smaller grey-blue text
-   #2B3858  Soft line      – borders and dividers
-   #111C3A  Box blue       – background of the boxes
-   #C7D3EA  Dawn blue      – light mode nav bar
+.My-Portfolio-midnightnavy { color: #0B1530; }
+.My-Portfolio-deepteal { color: #0F3D4A; }
+.My-Portfolio-softmustard { color: #F5D76E; }
+.My-Portfolio-ghostwhite { color: #EEF1F8; }
+.My-Portfolio-coolperiwinkle { color: #A9B4CC; }
+.My-Portfolio-slatenavy { color: #2B3858; }
+.My-Portfolio-oxfordblue { color: #111C3A; }
+.My-Portfolio-lightperiwinkle { color: #C7D3EA; }
+
    ========================================================= */
 
 
-/* ---------- Whole page ---------- */
+/* ----------------------------------- Global ----------------------------- */
+/* ------------------------------------------------------------------------ */
 /* The page background moves from galaxy blue to deep teal. */
 body {
     margin: 0;
@@ -70,6 +71,11 @@ section {
 }
 
 
+/* ----------------------------------- NAV Logo----------------------------- */
+/* --------------------------------------------------------------------- */
+
+
+
 /* The navigation sits above the video and highlights the current page. */
 .site-nav {
     position: fixed;
@@ -108,6 +114,11 @@ section {
 .site-nav ul {
     margin: 0;
 }
+
+
+
+/* ----------------------------------- NAV ----------------------------- */
+/* --------------------------------------------------------------------- */
 .nav-links {
     display: flex;
     align-items: center;
@@ -134,6 +145,11 @@ section {
     color: #F5D76E;
 }
 
+
+
+
+/* ----------------------------------- HERO ----------------------------- */
+/* --------------------------------------------------------------------- */
 /* The panel matches the page gradient and has a subtle left edge. */
 .hero-panel {
     position: relative;
@@ -332,7 +348,7 @@ p.eyebrow {
     color: #F5D76E;
 }
 
-/* Give the main page sections a calm, readable width. */
+/* Give the main page sections a readable width. */
 .content-section {
     width: auto;
     margin: 0 7%;
@@ -350,6 +366,11 @@ p.eyebrow {
     margin-bottom: 24px;          /* space between heading and paragraphs */
 }
 
+
+
+
+/* ----------------------------------- ABOUT ----------------------------- */
+/* --------------------------------------------------------------------- */
 .about-section .eyebrow {
     grid-column: 1 / -1; /*grid column span across all columns*/
 }
@@ -386,6 +407,11 @@ p.eyebrow {
     margin-bottom: 0;
 }
 
+
+
+
+/* ----------------------------------- SHOWCASE PIECE ----------------------------- */
+/* --------------------------------------------------------------------- */
 /* Show the Durango project preview beside its title and details. */
 .showcase-section {
     width: auto;
@@ -805,6 +831,11 @@ p.showcase-intent {
 .overlay-link:hover {
     color: #EEF1F8;
 }
+
+
+
+/* ----------------------------------- SECTION  ----------------------------- */
+/* --------------------------------------------------------------------- */
 .section-copy {
     max-width: 100%;
     margin: 8px 0 0;
@@ -831,6 +862,9 @@ p.section-note {
 .section-heading h2 {
     margin-bottom: 24px;
 }
+
+/* ----------------------------------- PROJECTS/WORK ----------------------------- */
+/* --------------------------------------------------------------------- */
 .project-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -892,7 +926,12 @@ p.section-note {
     margin-top: 20px;
 }
 
-/* ---------- Contact form + resume ---------- */
+
+
+
+
+/* ----------------------------------- CONTACT & RESUME ----------------------------- */
+/* --------------------------------------------------------------------- */
 /* Heading and intro run across the full width. */
 .contact-intro {
     margin-bottom: 32px;
@@ -1082,8 +1121,13 @@ p.section-note {
     border-color: #F5D76E;
     color: #F5D76E;
 }
-/* ---------- Contact details ----------
-   No padding or max-width of its own, so it uses the same 7% side
+
+
+
+
+/* ----------------------------------- CONTACT DETAILS ----------------------------- */
+/* --------------------------------------------------------------------- */
+   /*No padding or max-width of its own, so it uses the same 7% side
    margins as every other .content-section (hero, work, about).
    Same two columns and 60px gap as .contact-layout below, so Email
    lines up with the form and LinkedIn lines up with the resume. */
@@ -1138,7 +1182,12 @@ p.section-note {
   text-decoration: none;
 }
 .social-links__item:hover { color: #F5D76E; }
-/* ---------- Footer ---------- */
+
+
+
+
+/* ----------------------------------- FOOTER ----------------------------- */
+/* --------------------------------------------------------------------- */
 .site-footer {
     padding: 40px 7% 24px;
     border-top: 1px solid rgba(238, 241, 248, 0.18);
@@ -1191,8 +1240,9 @@ body.light-mode .site-footer a {
 }
 
 
-/* ---------- Back to top button ----------
-   position: fixed pins it to the browser window, so it stays
+/* ----------------------------------- BACK TO TOP Button ----------------------------- */
+/* --------------------------------------------------------------------- */
+   /*position: fixed pins it to the browser window, so it stays
    in the bottom-right corner while the page scrolls. */
 .back-to-top {
     position: fixed;
@@ -1262,8 +1312,11 @@ body.light-mode .site-footer a {
     outline: 2px solid #EEF1F8;
     outline-offset: 3px;
 }
-/* ---------- Light mode ---------->
-   These rules only apply when <body> has the class "light-mode".
+
+
+/* ----------------------------------- ACCESSIBILITY LIGHT MODE ----------------------------- */
+/* --------------------------------------------------------------------- */
+   /*These rules only apply when <body> has the class "light-mode".
    "body.light-mode .site-nav" means "the .site-nav inside a body
    that has the light-mode class".
    Yellow text is too faint on white, so yellow text turns dark gold
@@ -1408,6 +1461,10 @@ body.light-mode .site-footer a:hover {
     color: #5A3A59;
     text-decoration: none;
 }
+
+
+/* ----------------------------------- SCREEN SIZE FUNCTIONALITY ----------------------------- */
+/* --------------------------------------------------------------------- */
 @media (max-width: 760px) {
     .showcase-dialog {
         overflow-y: auto;
@@ -1692,7 +1749,7 @@ body.light-mode .site-footer a:hover {
         gap: 20px;
     }
 }
-/* accessibility: highlight the link when tabbing through the page */
+/* accessibility: turn off smooth scrolling and the hero animation for users who prefer reduced motion */
     @media (prefers-reduced-motion: reduce) {
         html {
             scroll-behavior: auto;
