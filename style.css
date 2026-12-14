@@ -1090,7 +1090,8 @@ p.section-note {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 214px;
+    width: 250px;        /* both buttons always the same width */
+    max-width: 100%;     /* never wider than the screen on very small phones */
     min-height: 46px;
     padding: 12px 18px;
     border: 1px solid #F5D76E;
