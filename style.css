@@ -1064,7 +1064,11 @@ p.section-note {
     outline: 2px solid #F5D76E;
     outline-offset: 3px;
 }
-
+.resume-tagline {
+    white-space: nowrap;   /* keeps the whole sentence on one line */
+    text-align: left;      /* removes the stretched gaps between words */
+    max-width: none;       /* lets it go wider than the column limit */
+}
 /* Keep the resume a readable size in the modal */
 .showcase-dialog-image[src*="resume"] {
     max-width: 820px;
@@ -1531,15 +1535,7 @@ body.light-mode .site-footer a:hover {
 
 /* Phones: stack the links under the title */
 @media (max-width: 700px) {
-    .footer-top {
-        flex-direction: column;
-        gap: 24px;
-    }
-
-    .footer-links {
-        flex-wrap: wrap;
-        gap: 20px;
-    }
+    
     .site-header {
         margin-top: 0;
         padding-top: 0;
@@ -1754,6 +1750,11 @@ body.light-mode .site-footer a:hover {
         grid-template-columns: 1fr;
         row-gap: 18px;
     }
+
+    .resume-tagline {
+        white-space: normal;   /* lets it wrap again on phones */
+    }
+
     .site-footer {
         padding: 22px 6%;
         
@@ -1762,6 +1763,15 @@ body.light-mode .site-footer a:hover {
     .contrast-toggle { /* Phones: the Light button sits under the nav links, centered in the same column. */
         position: static;     /* back in the normal flow of the nav */
         margin: 8px 0 4px;    /* a little space above and below */
+    }
+    .footer-top {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 20px;
     }
     .footer-top {
         flex-direction: column;
