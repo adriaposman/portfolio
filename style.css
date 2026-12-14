@@ -831,7 +831,29 @@ p.showcase-intent {
 .overlay-link:hover {
     color: #EEF1F8;
 }
+/* APA references: hanging indent, small grey text */
+.overlay-references {
+    margin-top: 20px;
+}
 
+.overlay-references p:not(.overlay-label) {
+    margin: 0 0 10px;
+    padding-left: 2em;
+    text-indent: -2em;
+    text-align: left;
+    color: #A9B4CC;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.reference-link {
+    color: #F5D76E;
+    word-break: break-all;   /* long URLs wrap instead of overflowing */
+}
+
+.reference-link:hover {
+    color: #EEF1F8;
+}
 
 
 /* ----------------------------------- SECTION  ----------------------------- */
