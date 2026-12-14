@@ -1306,6 +1306,7 @@ body.light-mode .site-footer a {
 .contrast-toggle:hover {
     background: #0F3D4A;
     color: #F5D76E;
+    transition: background-color 180ms ease, color 180ms ease;
 }
 
 .contrast-toggle:focus-visible {
